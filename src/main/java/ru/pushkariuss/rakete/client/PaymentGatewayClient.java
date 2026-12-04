@@ -19,8 +19,8 @@ public class PaymentGatewayClient {
 
     private final RestClient userRestClient;
 
-    @Retry(name = "payment-gateway-client")
-    @CircuitBreaker(name = "payment-gateway-client", fallbackMethod = "chargeFallback")
+    @Retry(name = "payment-gateway-client", fallbackMethod = "chargeFallback")
+    @CircuitBreaker(name = "payment-gateway-client")
     public MockChargeResponse charge(MockChargeRequest request) {
         final String charged = userRestClient.post()
                 .uri("/mock/payments/charge")

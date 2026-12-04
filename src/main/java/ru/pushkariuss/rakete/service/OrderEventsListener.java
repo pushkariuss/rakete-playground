@@ -33,7 +33,7 @@ public class OrderEventsListener {
     private final PaymentGatewayClient paymentGatewayClient;
 
     @KafkaListener(topics = "${order.events.kafka.topic}")
-    @RetryableTopic(backOff = @BackOff(delay = 3000L, multiplier = 3, jitter = 2000L))
+    @RetryableTopic(backOff = @BackOff(delay = 3000L, multiplier = 3, jitter = 2000L), exclude = {JacksonException.class})
     public void onMessage(String payload) {
         final OrderCreatedEvent event = objectMapper.readValue(payload, OrderCreatedEvent.class);
         final UUID eventId = event.eventId();
