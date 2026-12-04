@@ -5,6 +5,8 @@
                    https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <changeSet id="0003" author="admin">
-        <sql>INSERT INTO users (username, email) VALUES ('artemka', 'x@y.z');</sql>
+        <sql>INSERT INTO users (username, email) VALUES ('user1', 'a@b.c');</sql>
+        <sql>INSERT INTO users (username, email) VALUES ('user2', 'd@e.f');</sql>
+        <sql>INSERT INTO users (username, email) VALUES ('user3', 'x@y.z');</sql>
     </changeSet>
 </databaseChangeLog>

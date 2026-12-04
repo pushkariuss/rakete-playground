@@ -9,6 +9,7 @@ import ru.pushkariuss.rakete.controller.model.CreateOrderRequest;
 import ru.pushkariuss.rakete.controller.model.OrderResponse;
 import ru.pushkariuss.rakete.model.Order;
 import ru.pushkariuss.rakete.service.OrdersService;
+import ru.pushkariuss.rakete.service.UsersService;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -20,17 +21,23 @@ import java.util.UUID;
 public class OrdersController {
 
     private final OrdersService ordersService;
+    private final UsersService usersService;
 
     @PostMapping
-    public OrderResponse createOrder(@RequestBody @Valid CreateOrderRequest request) {
+    public ResponseEntity<OrderResponse> createOrder(@RequestBody @Valid CreateOrderRequest request) {
         log.info("Got a create order request for user {} in thread {}", request.userId(), Thread.currentThread());
+        if (!usersService.userExists(request.userId())) {
+            log.warn("User {} does not exist", request.userId());
+            return ResponseEntity.badRequest().build();
+        }
         final Order order = ordersService.createOrder(request);
-        return new OrderResponse(
-                order.getId(),
-                order.getUserId(),
-                order.getAmount(),
-                order.getStatus()
-        );
+        return ResponseEntity.of(Optional.of(new OrderResponse(
+                        order.getId(),
+                        order.getUserId(),
+                        order.getAmount(),
+                        order.getStatus()
+                )
+        ));
     }
 
     @GetMapping("/{id}")

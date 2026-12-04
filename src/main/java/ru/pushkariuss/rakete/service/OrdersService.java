@@ -6,13 +6,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.pushkariuss.rakete.controller.model.CreateOrderRequest;
 import ru.pushkariuss.rakete.controller.model.OrderResponse;
-import ru.pushkariuss.rakete.model.Order;
-import ru.pushkariuss.rakete.model.OrderCreatedEvent;
-import ru.pushkariuss.rakete.model.OrderStatus;
-import ru.pushkariuss.rakete.model.Outbox;
+import ru.pushkariuss.rakete.model.*;
 import ru.pushkariuss.rakete.repository.OrderCacheRepository;
 import ru.pushkariuss.rakete.repository.OrdersRepository;
 import ru.pushkariuss.rakete.repository.OutboxRepository;
+import ru.pushkariuss.rakete.repository.UsersRepository;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.Optional;
@@ -30,8 +28,9 @@ public class OrdersService {
 
     @Transactional
     public Order createOrder(CreateOrderRequest request) {
+        final Long userId = request.userId();
         Order o = new Order();
-        o.setUserId(request.userId());
+        o.setUserId(userId);
         o.setAmount(request.amount());
 
         final Order savedOrder = ordersRepository.save(o);
@@ -48,9 +47,9 @@ public class OrdersService {
     }
 
     @Transactional
-    public void markOrderProcessed(UUID orderId) {
-        log.info("Marking order {} as {}", orderId, OrderStatus.PROCESSED);
-        ordersRepository.markProcessed(orderId);
+    public void markOrder(UUID orderId, OrderStatus status) {
+        log.info("Marking order {} as {}", orderId, status);
+        ordersRepository.markOrder(orderId, status);
     }
 
     public Optional<OrderResponse> getOrder(UUID orderId) {
@@ -67,7 +66,9 @@ public class OrdersService {
         orderResponse.ifPresentOrElse(o -> {
             log.info("Found an order {}, saving in cache", o.id());
             orderCacheRepository.save(o);
-        }, () -> log.info("Not found an order {} in database", orderId));
+        }, () -> {
+            log.info("Not found an order {} in database", orderId);
+        });
         return orderResponse;
     }
 

@@ -18,7 +18,7 @@ import java.util.UUID;
 public class Outbox {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private UUID id;
 
     @Column(name = "aggregate_id")
