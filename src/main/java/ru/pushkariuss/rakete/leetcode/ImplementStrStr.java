@@ -31,17 +31,20 @@ public class ImplementStrStr {
 
         final int len = haystack.length();
         final int nlen = needle.length();
+
+        if (nlen == 0) return 0;
+        if (nlen > len) return -1;
+
         int idx = 0;
-        while (idx < len) {
+        while (idx <= len - nlen) {
             int nidx = 0;
-            while (idx < len && nidx < nlen && haystack.charAt(idx) == needle.charAt(nidx)) {
-                idx++;
+            while (nidx < nlen && haystack.charAt(idx + nidx) == needle.charAt(nidx)) {
                 nidx++;
             }
             if (nidx == nlen) {
-                return idx - nlen;
+                return idx;
             }
-            idx = idx - nidx + 1;
+            idx++;
         }
 
         return -1;
