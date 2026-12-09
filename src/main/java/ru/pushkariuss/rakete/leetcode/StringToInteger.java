@@ -22,54 +22,40 @@ package ru.pushkariuss.rakete.leetcode;
 public class StringToInteger {
 
     public int myAtoi(String s) {
-        if (s != null && !s.isBlank()) {
-            final char[] chars = s.toCharArray();
-
-            int x = 0;
-            while (chars[x] == ' ') {
-                x++;
-                if (x >= chars.length) return 0;
-            }
-
-            final int sign = chars[x] != '-' ? 1 : -1;
-            if (chars[x] == '-' || chars[x] == '+') x++;
-
-            while (x < chars.length && chars[x] == '0') {
-                x++;
-            }
-
-            final int start = x;
-            while (x < chars.length && chars[x] >= '0' && chars[x] <= '9') {
-                if (x - start > 9) {
-                    return sign > 0 ? Integer.MAX_VALUE : Integer.MIN_VALUE;
-                }
-                x++;
-            }
-            final int end = x - 1;
-
-            int integer = 0;
-            boolean mightOverflow = end - start == 9;
-            for (int i = start; i <= end; i++) {
-                final int pow = end - i;
-                final int digit = (chars[i] - '0') * sign;
-                final int dec = (int) Math.pow(10, pow);
-
-                if (mightOverflow) {
-                    final int max = sign > 0 ? Integer.MAX_VALUE : Integer.MIN_VALUE;
-                    final int maxDigit = (max / dec) % 10;
-                    if (sign > 0 && maxDigit < digit || sign < 0 && maxDigit > digit) {
-                        return max;
-                    } else if (sign > 0 && maxDigit > digit || sign < 0 && maxDigit < digit) {
-                        mightOverflow = false;
-                    }
-                }
-
-                integer += digit * dec;
-            }
-
-            return integer;
+        if (s == null || s.isEmpty()) {
+            return 0;
         }
-        return 0;
+
+        final int len = s.length();
+        int x = 0;
+        while (x < len && s.charAt(x) == ' ') {
+            x++;
+        }
+
+        if (x == len) return 0;
+
+        int sign = 1;
+        if (s.charAt(x) == '-' || s.charAt(x) == '+') {
+            sign = s.charAt(x) == '-' ? -1 : 1;
+            x++;
+        }
+
+        while (x < len && s.charAt(x) == '0') {
+            x++;
+        }
+
+        final int limit = Integer.MAX_VALUE / 10;
+        int integer = 0;
+        while (x < len && s.charAt(x) >= '0' && s.charAt(x) <= '9') {
+            final int digit = s.charAt(x) - '0';
+            if (integer > limit || (integer == limit && digit > 7)) {
+                return sign > 0 ? Integer.MAX_VALUE : Integer.MIN_VALUE;
+            }
+            integer = integer * 10 + digit;
+            x++;
+        }
+
+        return integer * sign;
     }
 
     public static void main(String[] args) {
