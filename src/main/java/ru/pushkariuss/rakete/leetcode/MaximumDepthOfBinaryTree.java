@@ -20,18 +20,7 @@ package ru.pushkariuss.rakete.leetcode;
 public class MaximumDepthOfBinaryTree {
     public int maxDepth(TreeNode root) {
         if (root == null) return 0;
-        return maxDepth(root, 0);
-    }
-
-    public int maxDepth(TreeNode root, int depth) {
-        if (root == null) {
-            return depth;
-        } else {
-            return Math.max(
-                    maxDepth(root.left, depth + 1),
-                    maxDepth(root.right, depth + 1)
-            );
-        }
+        return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
     }
 
 }
