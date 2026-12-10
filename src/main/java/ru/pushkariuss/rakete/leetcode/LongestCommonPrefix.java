@@ -32,17 +32,7 @@ public class LongestCommonPrefix {
 
         Arrays.sort(strs);
 
-        String lcp = strs[0];
-        for (int i = 0; i < strs.length - 1; i++) {
-            final String cp = commonPrefix(strs[i], strs[i + 1]);
-            if (cp.isEmpty()) {
-                return "";
-            }
-            if (lcp.length() > cp.length()) {
-                lcp = cp;
-            }
-        }
-        return lcp;
+        return commonPrefix(strs[0], strs[strs.length - 1]);
     }
 
     private String commonPrefix(String str1, String str2) {

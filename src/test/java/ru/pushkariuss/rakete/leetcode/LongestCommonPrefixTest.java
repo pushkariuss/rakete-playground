@@ -30,7 +30,8 @@ class LongestCommonPrefixTest {
             "'dog,racecar,car',''",
             "'a',a",
             "'reflower,flow,flight',''",
-            "'a,',''"
+            "'a,',''",
+            "'ca1,ca2,dog,doracecar',''",
     })
     @DisplayName("Standard and corner cases")
     void testLcpCases(@ConvertWith(StringArrayConverter.class) String[] strs, String expected) {
