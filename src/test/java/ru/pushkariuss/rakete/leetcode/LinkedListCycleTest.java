@@ -20,6 +20,8 @@ class LinkedListCycleTest {
     @ParameterizedTest(name = "list=\"{0}\", pos=\"{1}\" -> expected {2}")
     @CsvSource({
             "'3,2,0,-4',1,true",
+            "'3,2,-4',2,true",
+            "'3,2,5',1,true",
             "'1,2',0,true",
             "'1',-1,false",
     })
