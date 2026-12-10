@@ -18,7 +18,7 @@ public class ReverseLinkedListTest {
         solution = new ReverseLinkedList();
     }
 
-    @ParameterizedTest(name = "strs=\"{0}\" -> expected {1}")
+    @ParameterizedTest(name = "list=\"{0}\" -> expected {1}")
     @CsvSource({
             "'0','0'",
             "'1','1'",
@@ -26,7 +26,7 @@ public class ReverseLinkedListTest {
             "'1,2,3,4','4,3,2,1'",
     })
     @DisplayName("Standard and corner cases")
-    void testLcpCases(@ConvertWith(LinkedListConverter.class) ListNode list,
+    void testReversionCases(@ConvertWith(LinkedListConverter.class) ListNode list,
                       @ConvertWith(LinkedListConverter.class) ListNode expected) {
         assertEquals(expected, solution.reverseList(list));
     }
