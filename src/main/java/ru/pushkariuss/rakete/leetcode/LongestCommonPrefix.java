@@ -45,9 +45,4 @@ public class LongestCommonPrefix {
 
         return first;
     }
-
-    public static void main(String[] args) {
-        LongestCommonPrefix lcp = new LongestCommonPrefix();
-        System.out.println(lcp.longestCommonPrefix(new String[]{"ca1", "ca2", "dog", "doracecar", "cr",}));
-    }
 }
