@@ -27,25 +27,23 @@ import java.util.Arrays;
 public class LongestCommonPrefix {
 
     public String longestCommonPrefix(String[] strs) {
-        if (strs == null || strs.length == 0) return "";
-        for (String str : strs) if (str == null) return "";
+        if (strs == null || strs.length == 0 || strs[0] == null) return "";
 
-        Arrays.sort(strs);
-
-        return commonPrefix(strs[0], strs[strs.length - 1]);
-    }
-
-    private String commonPrefix(String str1, String str2) {
-        if (str1.isEmpty() || str2.isEmpty()) {
-            return "";
+        final String first = strs[0];
+        final int firstLen = first.length();
+        for (int i = 0; i < firstLen; i++) {
+            final char ch = first.charAt(i);
+            for (int j = 1; j < strs.length; j++) {
+                final String cur = strs[j];
+                if (cur == null) return "";
+                final int curLen = cur.length();
+                if (curLen == i || ch != cur.charAt(i)) {
+                    return cur.substring(0, i);
+                }
+            }
         }
 
-        final int len = Math.min(str1.length(), str2.length());
-        int x = 0;
-        while (x < len && str1.charAt(x) == str2.charAt(x)) {
-            x++;
-        }
-        return str1.substring(0, x);
+        return first;
     }
 
     public static void main(String[] args) {
