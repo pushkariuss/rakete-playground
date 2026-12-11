@@ -1,5 +1,10 @@
 package ru.pushkariuss.rakete.leetcode;
 
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+
+@ToString
+@EqualsAndHashCode
 public class TreeNode {
     int val;
     TreeNode left;
