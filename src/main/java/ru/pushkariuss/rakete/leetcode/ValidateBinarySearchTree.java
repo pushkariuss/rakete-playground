@@ -26,32 +26,19 @@ import java.util.function.Predicate;
  * -231 <= Node.val <= 231 - 1
  */
 public class ValidateBinarySearchTree {
-
     public boolean isValidBST(TreeNode root) {
-        if (root == null) return true;
+        if (root == null || (root.left == null && root.right == null)) return true;
 
-        return hasValidLeftBST(root, null) && hasValidRightBST(root, null);
+        return isValid(root, null, null);
     }
 
-    private boolean hasValidLeftBST(TreeNode node, TreeNode root) {
+    private boolean isValid(TreeNode node, Integer min, Integer max) {
         if (node == null) return true;
 
-        return (node.left == null || node.val > node.left.val && (root == null || node.left.val < root.val)) &&
-                (node.right == null || node.val < node.right.val && (root == null || node.right.val < root.val)) &&
-                (root == null || hasValidLeftBST(node.left, root)) &&
-                (root == null || hasValidLeftBST(node.right, root)) &&
-                hasValidLeftBST(node.left, node) &&
-                hasValidRightBST(node.right, node);
-    }
+        if (min != null && node.val <= min || max != null && node.val >= max) {
+            return false;
+        }
 
-    private boolean hasValidRightBST(TreeNode node, TreeNode root) {
-        if (node == null) return true;
-
-        return (node.left == null || node.val > node.left.val && (root == null || node.left.val > root.val)) &&
-                (node.right == null || node.val < node.right.val && (root == null || node.right.val > root.val)) &&
-                (root == null || hasValidRightBST(node.left, root)) &&
-                (root == null || hasValidRightBST(node.right, root)) &&
-                hasValidLeftBST(node.left, node) &&
-                hasValidRightBST(node.right, node);
+        return isValid(node.left, min, node.val) && isValid(node.right, node.val, max);
     }
 }
