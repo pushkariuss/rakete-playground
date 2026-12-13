@@ -58,8 +58,4 @@ public class StringToInteger {
         return integer * sign;
     }
 
-    public static void main(String[] args) {
-        StringToInteger stoi = new StringToInteger();
-        System.out.println(stoi.myAtoi("0009988990"));
-    }
 }
