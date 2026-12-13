@@ -1,9 +1,7 @@
 package ru.pushkariuss.rakete.leetcode;
 
 import java.util.ArrayDeque;
-import java.util.Comparator;
-import java.util.Queue;
-import java.util.function.Predicate;
+import java.util.Deque;
 
 /**
  * Given the root of a binary tree, determine if it is a valid binary search tree (BST).
@@ -27,18 +25,48 @@ import java.util.function.Predicate;
  */
 public class ValidateBinarySearchTree {
     public boolean isValidBST(TreeNode root) {
-        if (root == null || (root.left == null && root.right == null)) return true;
-
-        return isValid(root, null, null);
+//        return isValidRecursive(root, null, null);
+        return isValidIterative(root);
     }
 
-    private boolean isValid(TreeNode node, Integer min, Integer max) {
+    private boolean isValidRecursive(TreeNode node, Integer min, Integer max) {
         if (node == null) return true;
 
         if (min != null && node.val <= min || max != null && node.val >= max) {
             return false;
         }
 
-        return isValid(node.left, min, node.val) && isValid(node.right, node.val, max);
+        return isValidRecursive(node.left, min, node.val) && isValidRecursive(node.right, node.val, max);
+    }
+
+    private boolean isValidIterative(TreeNode node) {
+        final Deque<TreeNode> deque = new ArrayDeque<>();
+        deque.addFirst(node);
+        Integer prev = null;
+        while (!deque.isEmpty()) {
+            final TreeNode first = deque.getFirst();
+            if (first.left != null) {
+                deque.addFirst(first.left);
+                continue;
+            }
+
+            TreeNode cur = deque.pollFirst();
+            while (cur != null && cur.right == null) {
+                if (prev != null && cur.val <= prev) {
+                    return false;
+                }
+                prev = cur.val;
+                cur = deque.pollFirst();
+            }
+            if (cur != null) {
+                if (prev != null && cur.val <= prev) {
+                    return false;
+                }
+                prev = cur.val;
+                deque.addFirst(cur.right);
+            }
+        }
+
+        return true;
     }
 }
