@@ -32,39 +32,32 @@ public class ValidateBinarySearchTree {
     private boolean isValidRecursive(TreeNode node, Integer min, Integer max) {
         if (node == null) return true;
 
-        if (min != null && node.val <= min || max != null && node.val >= max) {
+        if ((min != null && node.val <= min) || (max != null && node.val >= max)) {
             return false;
         }
 
         return isValidRecursive(node.left, min, node.val) && isValidRecursive(node.right, node.val, max);
     }
 
-    private boolean isValidIterative(TreeNode node) {
-        final Deque<TreeNode> deque = new ArrayDeque<>();
-        deque.addFirst(node);
+    private boolean isValidIterative(TreeNode root) {
+        if (root == null) return true;
+
+        final Deque<TreeNode> stack = new ArrayDeque<>();
+        TreeNode cur = root;
         Integer prev = null;
-        while (!deque.isEmpty()) {
-            final TreeNode first = deque.getFirst();
-            if (first.left != null) {
-                deque.addFirst(first.left);
-                continue;
+
+        while (cur != null || !stack.isEmpty()) {
+            while (cur != null) {
+                stack.push(cur);
+                cur = cur.left;
             }
 
-            TreeNode cur = deque.pollFirst();
-            while (cur != null && cur.right == null) {
-                if (prev != null && cur.val <= prev) {
-                    return false;
-                }
-                prev = cur.val;
-                cur = deque.pollFirst();
+            cur = stack.pop();
+            if (prev != null && cur.val <= prev) {
+                return false;
             }
-            if (cur != null) {
-                if (prev != null && cur.val <= prev) {
-                    return false;
-                }
-                prev = cur.val;
-                deque.addFirst(cur.right);
-            }
+            prev = cur.val;
+            cur = cur.right;
         }
 
         return true;

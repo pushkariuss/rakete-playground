@@ -84,11 +84,57 @@ class ValidateBinarySearchTreeTest {
         ));
     }
 
+    @Test
+    @DisplayName("(root == null) -> true")
+    void testNullTree() {
+        assertTrue(solution.isValidBST(null));
+    }
+
+    @Test
+    @DisplayName("single node Integer.MIN_VALUE -> true")
+    void testSingleMinNode() {
+        assertTrue(solution.isValidBST(new TreeNode(Integer.MIN_VALUE)));
+    }
+
+    @Test
+    @DisplayName("Boundaries of int: [-2147483648, null, 2147483647] -> true")
+    void testMinMaxBoundsValid() {
+        TreeNode root = new TreeNode(
+                Integer.MIN_VALUE,
+                null,
+                new TreeNode(Integer.MAX_VALUE)
+        );
+        assertTrue(solution.isValidBST(root));
+    }
+
+    @Test
+    @DisplayName("Minimum duplicate: [-2147483648, -2147483648] -> false")
+    void testDuplicateMinInvalid() {
+        TreeNode root = new TreeNode(
+                Integer.MIN_VALUE,
+                new TreeNode(Integer.MIN_VALUE),
+                null
+        );
+        assertFalse(solution.isValidBST(root));
+    }
+
+    @Test
+    @DisplayName("Violation after MAX_VALUE on the right: [2147483647, null, 2147483647] -> false")
+    void testDuplicateMaxInvalid() {
+        TreeNode root = new TreeNode(
+                Integer.MAX_VALUE,
+                null,
+                new TreeNode(Integer.MAX_VALUE)
+        );
+        assertFalse(solution.isValidBST(root));
+    }
+
+
     private void testAValidBST(TreeNode root) {
         assertTrue(solution.isValidBST(root));
     }
 
-    void testAnInvalidBST(TreeNode root) {
+    private void testAnInvalidBST(TreeNode root) {
         assertFalse(solution.isValidBST(root));
     }
 
