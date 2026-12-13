@@ -1,4 +1,4 @@
-package ru.pushkariuss.rakete.leetcode;
+package ru.pushkariuss.rakete.leetcode.strings;
 
 /**
  * Given two strings needle and haystack, return the index of the first occurrence of needle in haystack,

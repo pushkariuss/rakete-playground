@@ -1,4 +1,4 @@
-package ru.pushkariuss.rakete.leetcode;
+package ru.pushkariuss.rakete.leetcode.lists;
 
 import lombok.EqualsAndHashCode;
 import lombok.ToString;

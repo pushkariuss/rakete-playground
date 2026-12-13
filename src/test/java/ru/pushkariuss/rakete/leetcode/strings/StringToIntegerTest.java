@@ -1,4 +1,4 @@
-package ru.pushkariuss.rakete.leetcode;
+package ru.pushkariuss.rakete.leetcode.strings;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;

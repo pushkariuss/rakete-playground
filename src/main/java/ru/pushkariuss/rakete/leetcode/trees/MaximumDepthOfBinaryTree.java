@@ -1,4 +1,4 @@
-package ru.pushkariuss.rakete.leetcode;
+package ru.pushkariuss.rakete.leetcode.trees;
 
 import java.util.ArrayDeque;
 import java.util.Queue;

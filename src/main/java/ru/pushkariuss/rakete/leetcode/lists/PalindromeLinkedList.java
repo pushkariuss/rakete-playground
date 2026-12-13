@@ -1,4 +1,4 @@
-package ru.pushkariuss.rakete.leetcode;
+package ru.pushkariuss.rakete.leetcode.lists;
 
 /**
  * Given the head of a singly linked list, return true if it is a palindrome or false otherwise.

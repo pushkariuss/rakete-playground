@@ -1,7 +1,5 @@
-package ru.pushkariuss.rakete.leetcode;
+package ru.pushkariuss.rakete.leetcode.strings;
 
-
-import java.util.Arrays;
 
 /**
  * Write a function to find the longest common prefix string amongst an array of strings.
