@@ -33,8 +33,45 @@ class BinaryTreeLevelOrderTraversalTest {
     }
 
     @Test
-    @DisplayName("root = [] -> [[1]]")
+    @DisplayName("root = [] -> []")
     void testEmptyTree() {
         assertEquals(List.of(), solution.levelOrder(null));
     }
+
+    @Test
+    @DisplayName("left handed tree: [1,2,null,3,null,4] -> [[1],[2],[3],[4]]")
+    void testLeftSkewedTree() {
+        TreeNode root = new TreeNode(1,
+                new TreeNode(2,
+                        new TreeNode(3,
+                                new TreeNode(4),
+                                null),
+                        null),
+                null
+        );
+
+        assertEquals(
+                List.of(List.of(1), List.of(2), List.of(3), List.of(4)),
+                solution.levelOrder(root)
+        );
+    }
+
+    @Test
+    @DisplayName("unsymmetric tree with gaps and negatives")
+    void testAsymmetricTreeWithNegativeValues() {
+        TreeNode root = new TreeNode(-10,
+                new TreeNode(-20, null, new TreeNode(0)),
+                new TreeNode(30, new TreeNode(-1000), new TreeNode(1000))
+        );
+
+        assertEquals(
+                List.of(
+                        List.of(-10),
+                        List.of(-20, 30),
+                        List.of(0, -1000, 1000)
+                ),
+                solution.levelOrder(root)
+        );
+    }
+
 }

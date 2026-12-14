@@ -29,11 +29,11 @@ public class BinaryTreeLevelOrderTraversal {
 
         final List<List<Integer>> result = new ArrayList<>();
         final Queue<TreeNode> queue = new ArrayDeque<>();
-        queue.add(root);
+        queue.offer(root);
         while (!queue.isEmpty()) {
             final int levelSize = queue.size();
             final List<Integer> list = new ArrayList<>(levelSize);
-            for (int x = 0; x < levelSize; x++) {
+            for (int i = 0; i < levelSize; i++) {
                 final TreeNode node = queue.poll();
                 if (node.left!=null) queue.offer(node.left);
                 if (node.right!=null) queue.offer(node.right);
