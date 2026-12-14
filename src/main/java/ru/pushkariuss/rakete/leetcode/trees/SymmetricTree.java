@@ -21,15 +21,35 @@ import java.util.*;
  */
 public class SymmetricTree {
     public boolean isSymmetric(TreeNode root) {
-//        return isSymmetricIterativeWithArray(root);
 //        return isSymmetricIterativeWithDeque(root);
-        return isSymmetricRecursive(root);
+//        return isSymmetricRecursive(root);
+        return isSymmetricIterativeWithQueue(root);
+        //        return isSymmetricIterativeWithArray(root);
+    }
+
+    private boolean isSymmetricIterativeWithQueue(TreeNode root) {
+        if (root == null) return true;
+
+        final Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root.left);
+        queue.offer(root.right);
+        while (!queue.isEmpty()) {
+            final TreeNode left = queue.poll();
+            final TreeNode right = queue.poll();
+
+            if (left == null && right == null) continue;
+            if (left == null || right == null || left.val != right.val) return false;
+
+            queue.offer(left.left);
+            queue.offer(right.right);
+            queue.offer(left.right);
+            queue.offer(right.left);
+        }
+        return true;
     }
 
     private boolean isSymmetricRecursive(TreeNode root) {
-        if (root == null || root.left == null && root.right == null) return true;
-        if (root.left == null || root.right == null) return false;
-
+        if (root == null) return true;
         return isSymmetricRecursive(root.left, root.right);
     }
 
@@ -44,8 +64,7 @@ public class SymmetricTree {
     }
 
     private boolean isSymmetricIterativeWithDeque(TreeNode root) {
-        if (root == null || root.left == null && root.right == null) return true;
-        if (root.left == null || root.right == null) return false;
+        if (root == null) return true;
 
         final Deque<TreeNode> deque = new ArrayDeque<>();
 
@@ -64,7 +83,7 @@ public class SymmetricTree {
             curL = deque.pollFirst();
             curR = deque.pollLast();
 
-            if (!Objects.equals(curL.val, curR.val)) {
+            if (curL.val != curR.val) {
                 return false;
             }
 
@@ -76,6 +95,10 @@ public class SymmetricTree {
         return true;
     }
 
+    /**
+     * OOM-prone solution.
+     * Can cause OOM on V-shaped deep trees because of array size doubling (2^H size where H is height of the tree).
+     */
     private boolean isSymmetricIterativeWithArray(TreeNode root) {
         if (root == null || root.left == null && root.right == null) return true;
 
@@ -88,7 +111,7 @@ public class SymmetricTree {
                 if (left == null && right == null) continue;
                 if (left == null || right == null) return false;
 
-                if (!Objects.equals(left.val, right.val)) {
+                if (left.val != right.val) {
                     return false;
                 }
             }

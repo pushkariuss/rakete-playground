@@ -15,6 +15,18 @@ class SymmetricTreeTest {
     }
 
     @Test
+    @DisplayName("single node -> true")
+    void isSingleNodeSymmetric() {
+        assertTrue(solution.isSymmetric(new TreeNode(1)));
+    }
+
+    @Test
+    @DisplayName("empty (null) -> true")
+    void isNullTreeSymmetric() {
+        assertTrue(solution.isSymmetric(null));
+    }
+
+    @Test
     @DisplayName("root = [1,2,2,3,4,4,3] -> true")
     void isSymmetric1() {
         assertTrue(solution.isSymmetric(new TreeNode(1,
@@ -40,6 +52,36 @@ class SymmetricTreeTest {
                         null
                 )
         )));
+    }
+
+    @Test
+    @DisplayName("symmetric with negative and zero -> true")
+    void isSymmetricWithNegativeAndZeroValues() {
+        TreeNode root = new TreeNode(0,
+                new TreeNode(-50, new TreeNode(-100), new TreeNode(100)),
+                new TreeNode(-50, new TreeNode(100), new TreeNode(-100))
+        );
+        assertTrue(solution.isSymmetric(root));
+    }
+
+    @Test
+    @DisplayName("V-shaped tree (OOM-check) -> true")
+    void isDeepVShapedTreeSymmetric() {
+        TreeNode leftBranch = new TreeNode(2);
+        TreeNode rightBranch = new TreeNode(2);
+        TreeNode curL = leftBranch;
+        TreeNode curR = rightBranch;
+
+        // 2 symmetric branches with the height of 40
+        for (int i = 0; i < 40; i++) {
+            curL.left = new TreeNode(i);
+            curR.right = new TreeNode(i);
+            curL = curL.left;
+            curR = curR.right;
+        }
+
+        TreeNode root = new TreeNode(1, leftBranch, rightBranch);
+        assertTrue(solution.isSymmetric(root));
     }
 
     @Test
