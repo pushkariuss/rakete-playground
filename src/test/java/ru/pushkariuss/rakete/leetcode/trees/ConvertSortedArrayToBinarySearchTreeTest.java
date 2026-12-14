@@ -16,7 +16,7 @@ class ConvertSortedArrayToBinarySearchTreeTest {
     }
 
     @Test
-    @DisplayName("nums = [-10,-3,0,5,9] -> [0,-3,9,-10,null,5]")
+    @DisplayName("nums = [-10,-3,0,5,9] -> [0,-10,5,null,-3,null,9]")
     void testStandardTree() {
         assertEquals(new TreeNode(0,
                         new TreeNode(-10,
@@ -37,5 +37,19 @@ class ConvertSortedArrayToBinarySearchTreeTest {
                         new TreeNode(3)
                 ),
                 solution.sortedArrayToBST(new int[]{1, 3}));
+    }
+
+    @Test
+    @DisplayName("nums = [1] -> [1]")
+    void testSingleElementTree() {
+        assertEquals(new TreeNode(1),
+                solution.sortedArrayToBST(new int[]{1}));
+    }
+
+    @Test
+    @DisplayName("empty and null -> null")
+    void testEmptyAndNullArray() {
+        assertNull(solution.sortedArrayToBST(null));
+        assertNull(solution.sortedArrayToBST(new int[]{}));
     }
 }
