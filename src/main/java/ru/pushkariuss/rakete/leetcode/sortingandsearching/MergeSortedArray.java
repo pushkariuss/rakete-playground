@@ -37,26 +37,17 @@ package ru.pushkariuss.rakete.leetcode.sortingandsearching;
 public class MergeSortedArray {
 
     public void merge(int[] nums1, int m, int[] nums2, int n) {
-        if (m < 0 || n < 0 || nums1.length != m + n || nums2.length != n)
+        if (nums1 == null || nums2 == null || m < 0 || n < 0 || nums1.length != m + n || nums2.length != n)
             throw new IllegalArgumentException("invalid input");
         if (n == 0) return;
 
-        if (m != 0 && nums1[0] > nums2[n - 1]) {
-            System.arraycopy(nums1, 0, nums1, n, m);
-            System.arraycopy(nums2, 0, nums1, 0, n);
-            return;
-        } else if (m == 0 || nums1[m - 1] < nums2[0]) {
-            System.arraycopy(nums2, 0, nums1, m, n);
-            return;
-        }
-
-        for (int i = m - 1, j = n - 1; i >= 0 || j >= 0; ) {
+        for (int i = m - 1, j = n - 1; j >= 0; ) {
             final int idx = i + j + 1;
-            if (i >= 0 && j >= 0) {
+            if (i >= 0) {
                 nums1[idx] = nums1[i] > nums2[j] ? nums1[i--] : nums2[j--];
-            } else if (j >= 0) {
+            } else {
                 nums1[idx] = nums2[j--];
-            } else break;
+            }
         }
     }
 }
