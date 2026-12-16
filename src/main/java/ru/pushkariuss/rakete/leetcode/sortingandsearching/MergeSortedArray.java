@@ -45,24 +45,18 @@ public class MergeSortedArray {
             System.arraycopy(nums1, 0, nums1, n, m);
             System.arraycopy(nums2, 0, nums1, 0, n);
             return;
-        } else {
+        } else if (m == 0 || nums1[m - 1] < nums2[0]) {
             System.arraycopy(nums2, 0, nums1, m, n);
-            if (m == 0 || nums1[m - 1] < nums2[0]) return;
+            return;
         }
 
-        for (int i = 0, j = m; i < j; i++) {
-            if (nums1[i] > nums1[j]) {
-                flip(nums1, i, j);
-                if ((i + 1 == j || nums1[m - 1] <= nums1[j]) && j < nums1.length - 1) {
-                    j++;
-                }
-            }
+        for (int i = m - 1, j = n - 1; i >= 0 || j >= 0; ) {
+            final int idx = i + j + 1;
+            if (i >= 0 && j >= 0) {
+                nums1[idx] = nums1[i] > nums2[j] ? nums1[i--] : nums2[j--];
+            } else if (j >= 0) {
+                nums1[idx] = nums2[j--];
+            } else break;
         }
-    }
-
-    private void flip(int[] nums1, int i, int j) {
-        int tmp = nums1[i];
-        nums1[i] = nums1[j];
-        nums1[j] = tmp;
     }
 }
