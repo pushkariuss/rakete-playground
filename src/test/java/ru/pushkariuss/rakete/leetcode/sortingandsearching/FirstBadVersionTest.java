@@ -4,16 +4,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.junit.jupiter.MockitoSettings;
-import org.mockito.quality.Strictness;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.intThat;
-import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
 class FirstBadVersionTest {
 
     @Spy
@@ -43,9 +39,6 @@ class FirstBadVersionTest {
     void nIsOddFBVIsSecondVersion() {
         testFirstBadVersion(5, 2);
     }
-
-    ////
-    ///
 
     @Test
     void nIsEvenFBVIsPreviousVersion() {
@@ -105,7 +98,8 @@ class FirstBadVersionTest {
 
     @Test
     void singleVersionIsBad() {
-        testFirstBadVersion(1, 1);
+        assertEquals(1, solution.firstBadVersion(1));
+        verify(solution, never()).isBadVersion(anyInt());
     }
 
     @Test
@@ -118,20 +112,25 @@ class FirstBadVersionTest {
         testFirstBadVersion(Integer.MAX_VALUE, Integer.MAX_VALUE);
     }
 
+    @Test
+    void nIsMaxIntFBVIsMiddle() {
+        testFirstBadVersion(Integer.MAX_VALUE, Integer.MAX_VALUE / 2 + 1);
+    }
 
     @Test
     void wrongInputZero() {
-        assertThrows(IllegalArgumentException.class, ()-> testFirstBadVersion(0, 0), "n must be 1 <= n <= 2^31 - 1");
+        assertThrows(IllegalArgumentException.class, () -> solution.firstBadVersion(0), "n must be 1 <= n <= 2^31 - 1");
     }
 
     @Test
     void wrongInputMinInt() {
-        assertThrows(IllegalArgumentException.class, ()-> testFirstBadVersion(Integer.MIN_VALUE, 0), "n must be 1 <= n <= 2^31 - 1");
+        assertThrows(IllegalArgumentException.class, () -> solution.firstBadVersion(Integer.MIN_VALUE), "n must be 1 <= n <= 2^31 - 1");
     }
 
     void testFirstBadVersion(int n, int firstBadVersion) {
-        doReturn(true).when(solution).isBadVersion(intThat(i -> i >= firstBadVersion));
+        doAnswer(i -> (int) i.getArgument(0) >= firstBadVersion).when(solution).isBadVersion(anyInt());
 
         assertEquals(firstBadVersion, solution.firstBadVersion(n));
+        verify(solution, atMost(32 - Integer.numberOfLeadingZeros(n - 1))).isBadVersion(anyInt());
     }
 }

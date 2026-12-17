@@ -35,20 +35,14 @@ public class FirstBadVersion extends VersionControl {
 
         int left = 1;
         int right = n;
-        int candidate = n;
-        while (right > left) {
-            candidate = left + (right - left) / 2;
-            if (isBadVersion(candidate)) {
-                right = candidate - 1;
+        while (left < right) {
+            final int mid = left + (right - left) / 2;
+            if (isBadVersion(mid)) {
+                right = mid;
             } else {
-                left = candidate + 1;
+                left = mid + 1;
             }
         }
-        if (isBadVersion(candidate)) {
-            return candidate;
-        } else if (isBadVersion(candidate - 1)) {
-            return candidate - 1;
-        }
-        return candidate + 1;
+        return left;
     }
 }
