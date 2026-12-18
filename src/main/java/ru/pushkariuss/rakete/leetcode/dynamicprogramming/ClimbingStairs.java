@@ -28,8 +28,8 @@ public class ClimbingStairs {
             throw new IllegalArgumentException("stairs count \"n\" should be between 1 and 45 (inclusive)");
 
 //        return climbStairsCombinatorial(n);
-        return climbStairsIterativeDownTopDP(n);
-//        return climbStairsRecursiveTopDownDP(n);
+//        return climbStairsIterativeDownTopDP(n);
+        return climbStairsRecursiveTopDownDP(n);
     }
 
     private static int climbStairsIterativeDownTopDP(int n) {
@@ -49,8 +49,16 @@ public class ClimbingStairs {
 
     private static int climbStairsRecursiveTopDownDP(int n) {
         if (n <= 2) return n;
-        return climbStairsRecursiveTopDownDP(n - 1) +
-                climbStairsRecursiveTopDownDP(n - 2);
+        int[] memo = new int[n + 1];
+        return climbStairsRecursiveTopDownDP(n, memo);
+    }
+
+    private static int climbStairsRecursiveTopDownDP(int n, int[] memo) {
+        if (n <= 2) return n;
+        if (memo[n] != 0) return memo[n];
+        memo[n] = climbStairsRecursiveTopDownDP(n - 1, memo) +
+                climbStairsRecursiveTopDownDP(n - 2, memo);
+        return memo[n];
     }
 
     private static int climbStairsCombinatorial(int n) {
