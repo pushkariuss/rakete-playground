@@ -6,6 +6,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.util.function.Function;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class ClimbingStairsTest {
@@ -28,16 +30,30 @@ class ClimbingStairsTest {
     })
     @DisplayName("Standard cases in range [1, 45]")
     void standardCases(int n, int expected) {
-        assertEquals(expected, solution.climbStairs(n));
+        checkStandardCases(n, expected, solution::climbStairs);
+        checkStandardCases(n, expected, solution::climbStairsCombinatorial);
+        checkStandardCases(n, expected, solution::climbStairsIterativeBottomUpDP);
+        checkStandardCases(n, expected, solution::climbStairsRecursiveTopDownDP);
     }
 
     @ParameterizedTest(name = "n = {0} -> expected exception")
     @ValueSource(ints = {-1, Integer.MIN_VALUE, Integer.MAX_VALUE, 0, 46})
     @DisplayName("Invalid input cases")
     void invalidInputCases(int n) {
+        checkInvalidInputCases(n, solution::climbStairs);
+        checkInvalidInputCases(n, solution::climbStairsCombinatorial);
+        checkInvalidInputCases(n, solution::climbStairsIterativeBottomUpDP);
+        checkInvalidInputCases(n, solution::climbStairsRecursiveTopDownDP);
+    }
+
+    private void checkStandardCases(int n, int expected, Function<Integer, Integer> method) {
+        assertEquals(expected, method.apply(n));
+    }
+
+    private void checkInvalidInputCases(int n, Function<Integer, Integer> method) {
         assertThrows(
                 IllegalArgumentException.class,
-                () -> solution.climbStairs(n),
+                () -> method.apply(n),
                 "stairs count \"n\" should be between 1 and 45 (inclusive)"
         );
     }

@@ -24,15 +24,14 @@ package ru.pushkariuss.rakete.leetcode.dynamicprogramming;
 public class ClimbingStairs {
 
     public int climbStairs(int n) {
-        if (n < 1 || n > 45)
-            throw new IllegalArgumentException("stairs count \"n\" should be between 1 and 45 (inclusive)");
-
 //        return climbStairsCombinatorial(n);
 //        return climbStairsIterativeBottomUpDP(n);
         return climbStairsRecursiveTopDownDP(n);
     }
 
-    private static int climbStairsIterativeBottomUpDP(int n) {
+    int climbStairsIterativeBottomUpDP(int n) {
+        assertBoundaries(n);
+
         if (n <= 2) return n;
 
         int prev2 = 1;
@@ -47,7 +46,8 @@ public class ClimbingStairs {
         return prev1;
     }
 
-    private static int climbStairsRecursiveTopDownDP(int n) {
+    int climbStairsRecursiveTopDownDP(int n) {
+        assertBoundaries(n);
         if (n <= 2) return n;
         int[] memo = new int[n + 1];
         return climbStairsRecursiveTopDownDP(n, memo);
@@ -61,7 +61,8 @@ public class ClimbingStairs {
         return memo[n];
     }
 
-    private static int climbStairsCombinatorial(int n) {
+    int climbStairsCombinatorial(int n) {
+        assertBoundaries(n);
         long combinations = 1; // all the 1s
 
         for (int k = 1; k <= n / 2; k++) {
@@ -80,6 +81,11 @@ public class ClimbingStairs {
             result /= i;
         }
         return result;
+    }
+
+    private static void assertBoundaries(int n) {
+        if (n < 1 || n > 45)
+            throw new IllegalArgumentException("stairs count \"n\" should be between 1 and 45 (inclusive)");
     }
 
 }
