@@ -24,9 +24,26 @@ class ClimbingStairsTest {
             "5, 8",
             "45, 1836311903",
     })
-    @DisplayName("Standard and corner cases")
+    @DisplayName("Standard cases in range [1, 45]")
     void standardCases(int n, int expected) {
         assertEquals(expected, solution.climbStairs(n));
+    }
+
+    @ParameterizedTest(name = "n = {0} -> expected exception")
+    @CsvSource({
+            "-1",
+            "" + Integer.MIN_VALUE,
+            "" + Integer.MAX_VALUE,
+            "0",
+            "46"
+    })
+    @DisplayName("Invalid input cases")
+    void invalidInputCases(int n) {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> solution.climbStairs(n),
+                "stairs count \"n\" should be between 1 and 45 (inclusive)"
+        );
     }
 
 }
