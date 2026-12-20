@@ -29,6 +29,8 @@ public class BestTimeToBuyAndSellStock {
     }
 
     int maxProfitIterativeQuadratic(int[] prices) {
+        if (prices == null || prices.length < 2 || prices.length > 100000) return 0;
+
         int maxProfit = 0;
         for (int i = 0; i < prices.length; i++) {
             for (int j = i + 1; j < prices.length; j++) {
@@ -42,7 +44,7 @@ public class BestTimeToBuyAndSellStock {
     }
 
     int maxProfitIterativeDP(int[] prices) {
-        if (prices == null || prices.length < 2) return 0;
+        if (prices == null || prices.length < 2 || prices.length > 100000) return 0;
 
         int minPrice = prices[0];
         int maxProfit = 0;
