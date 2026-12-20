@@ -42,6 +42,19 @@ public class BestTimeToBuyAndSellStock {
     }
 
     int maxProfitIterativeDP(int[] prices) {
-        return 0;
+        if (prices == null || prices.length < 2) return 0;
+
+        int minPrice = prices[0];
+        int maxProfit = 0;
+
+        for (int i = 1; i < prices.length; i++) {
+            if (minPrice > prices[i]) {
+                minPrice = prices[i];
+            } else {
+                maxProfit = Math.max(maxProfit, prices[i] - minPrice);
+            }
+        }
+
+        return maxProfit;
     }
 }
