@@ -27,16 +27,21 @@ class MaxSubarrayTest {
             "'5,4,-10,7,8', '7,8', 15",
             "'-2,1', '1', 1",
             "'-2,-1', '-1', -1",
+            "'-5,-1', '-1', -1",
+            "'-5,-1,-3', '-1', -1",
+            "'-1,-2,-3', '-1', -1",
+            "'0,0,0', '0', 0",
+            "'-10000,10000', '10000', 10000",
     })
     @DisplayName("Standard cases")
     void standardCases(@ConvertWith(IntArrayConverter.class) int[] nums,
-                       @ConvertWith(IntArrayConverter.class) int[] expectedSubarray,
+                       String expectedSubarray,
                        int expected) {
         assertEquals(expected, solution.maxSubArray(nums));
     }
 
     @Test
-    @DisplayName("Standard cases")
+    @DisplayName("Edge cases")
     void edgeCases() {
         testInvalidInput(null);
         testInvalidInput(new int[0]);

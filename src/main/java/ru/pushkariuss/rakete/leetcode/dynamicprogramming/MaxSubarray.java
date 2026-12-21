@@ -28,18 +28,11 @@ public class MaxSubarray {
 
     public int maxSubArray(int[] nums) {
         if (nums == null || nums.length == 0) throw new IllegalArgumentException("invalid input");
-        if (nums.length == 1) return nums[0];
 
-        int sum = 0;
-        int max = Integer.MIN_VALUE;
-        for (int i = 0; i < nums.length; i++) {
-            if (sum > 0 && sum + nums[i] <= 0) {
-                sum = 0;
-            } else if (sum < 0 && nums[i] > sum) {
-                sum = nums[i];
-            } else {
-                sum += nums[i];
-            }
+        int sum = nums[0];
+        int max = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            sum = Math.max(nums[i], sum + nums[i]);
             if (sum > max) max = sum;
         }
         return max;
