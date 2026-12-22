@@ -1,7 +1,6 @@
 package ru.pushkariuss.rakete.leetcode.dynamicprogramming;
 
 import org.junit.jupiter.params.converter.SimpleArgumentConverter;
-import ru.pushkariuss.rakete.leetcode.lists.ListNode;
 
 import java.util.Arrays;
 
