@@ -1,8 +1,6 @@
 package ru.pushkariuss.rakete.leetcode.math;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 /**
  * Given an integer n, return the number of prime numbers that are strictly less than n.
@@ -28,7 +26,7 @@ public class CountPrimes {
         if (n <= 2) return 0;
 
         // no need to calculate (prime^2) past this value
-        final int limit = (int) Math.round(Math.sqrt(n));
+        final int limit = (int) Math.sqrt(n);
 
         // no need to count even numbers
         final boolean[] primes = new boolean[n / 2 - 1];
