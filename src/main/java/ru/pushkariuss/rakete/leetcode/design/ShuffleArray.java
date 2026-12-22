@@ -36,25 +36,24 @@ import java.util.concurrent.ThreadLocalRandom;
 public class ShuffleArray {
 
     private final int[] original;
-    private final int[] shuffled;
     private final Random random = new Random();
-    private final int[] counter = new int[1];
 
     public ShuffleArray(int[] nums) {
         original = Arrays.copyOf(nums, nums.length);
-        shuffled = new int[nums.length];
     }
 
     public int[] reset() {
-        return original;
+        return Arrays.copyOf(original, original.length);
     }
 
     public int[] shuffle() {
-        counter[0] = 0;
-        random.ints(0, original.length)
-                .distinct()
-                .limit(original.length)
-                .forEach(index -> shuffled[counter[0]++] = original[index]);
+        final int[] shuffled = Arrays.copyOf(original, original.length);
+        for (int i = 0; i < original.length; i++) {
+            final int idx = random.nextInt(i, original.length);
+            final int tmp = shuffled[i];
+            shuffled[i] = shuffled[idx];
+            shuffled[idx] = tmp;
+        }
         return shuffled;
     }
 }
