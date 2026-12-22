@@ -19,6 +19,7 @@ class HouseRobberTest {
         solution = new HouseRobber();
     }
 
+    @ParameterizedTest(name = "nums = {0} -> expected {2} ({1})")
     @ParameterizedTest(name = "nums = {0} -> expected {1}")
     @CsvSource({
             "'1,2,3,1', 4",

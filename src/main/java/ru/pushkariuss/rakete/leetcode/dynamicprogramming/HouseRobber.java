@@ -28,6 +28,10 @@ package ru.pushkariuss.rakete.leetcode.dynamicprogramming;
 public class HouseRobber {
     public int rob(int[] nums) {
         if (nums == null || nums.length == 0) throw new IllegalArgumentException("invalid input");
+        if (nums.length == 1) {
+            if (nums[0] < 0) throw new IllegalArgumentException("invalid input");
+            return nums[0];
+        }
 
         int sum1 = 0;
         int sum2 = 0;
