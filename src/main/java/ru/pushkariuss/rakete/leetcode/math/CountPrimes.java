@@ -26,28 +26,23 @@ public class CountPrimes {
         if (n <= 2) return 0;
 
         // no need to calculate (prime^2) past this value
-        final int limit = (int) Math.sqrt(n);
-
+        final int limit = (int) Math.round(Math.sqrt(n));
         // no need to count even numbers
-        final boolean[] primes = new boolean[n / 2 - 1];
-        Arrays.fill(primes, true);
-
-        for (int i = 0; i < primes.length; i++) {
-            if (!primes[i]) continue;
-
-            final int p = i * 2 + 3;
-            if (p > limit) {
-                break;
-            }
-            int pow = p * p;
-            while (pow < n) {
-                primes[pow / 2 - 1] = false;
-                pow += 2 * p;
-            }
-        }
+        final int size = n / 2 - 1;
+        final boolean[] composites = new boolean[size];
 
         int count = 1; // 2 is prime
-        for (boolean p : primes) if (p) count++;
+        for (int i = 0; i < size; i++) {
+            if (!composites[i]) {
+                count++;
+                long p = i * 2L + 3;
+                if (p <= limit) {
+                    for (long multiple = p * p; multiple < n; multiple += 2 * p) {
+                        composites[(int) multiple / 2 - 1] = true;
+                    }
+                }
+            }
+        }
         return count;
     }
 }
