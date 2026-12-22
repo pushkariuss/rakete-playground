@@ -22,7 +22,8 @@ package ru.pushkariuss.rakete.leetcode.dynamicprogramming;
  * 1 <= nums.length <= 105
  * -104 <= nums[i] <= 104
  * <p>
- * Follow up: If you have figured out the O(n) solution, try coding another solution using the divide and conquer approach, which is more subtle.
+ * Follow up: If you have figured out the O(n) solution,
+ * try coding another solution using the divide and conquer approach, which is more subtle.
  */
 public class MaxSubarray {
 
