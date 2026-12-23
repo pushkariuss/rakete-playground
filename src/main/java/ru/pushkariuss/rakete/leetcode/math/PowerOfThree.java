@@ -29,7 +29,7 @@ public class PowerOfThree {
     private static final double LOG_10_OF_3 = Math.log10(3);
     private static final double LN_OF_3 = Math.log(3);
     private static final int MAX_POWER_OF_THREE = (int) Math.pow(3, (int) (Math.log10(Integer.MAX_VALUE) / LOG_10_OF_3));
-    private static final double EPSILON_PRECISION = 1e-10;
+    private static final double EPSILON_PRECISION = 1e-12;
 
     public boolean isPowerOfThree(int n) {
 //        return isPowerOfThreeIterative(n);
