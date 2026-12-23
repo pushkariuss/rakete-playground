@@ -18,31 +18,6 @@ class PowerOfThreeTest {
     }
 
     @Test
-    @CsvSource({
-            "1, true", // powers of 3
-            "3, true",
-            "9, true",
-            "27, true",
-            "81, true",
-            "2, false", // not powers of 3 next to power of 3
-            "4, false",
-            "8, false",
-            "10, false",
-            "26, false",
-            "28, false",
-            "80, false",
-            "82, false",
-            "100, false", // not powers of 3 even and odd
-            "355, false",
-            "54, false", // powers of 3 multiplied by not 3
-            "567, false",
-            "61, false", // primes
-            "619, false",
-            "0, false", // edge cases
-            "-1, false",
-            Integer.MIN_VALUE + ", false",
-            Integer.MAX_VALUE + ", false",
-    })
     @DisplayName("Positive cases")
     void positiveCases() {
         for (long n = 1; n <= (long) Integer.MAX_VALUE; n *= 3) {
