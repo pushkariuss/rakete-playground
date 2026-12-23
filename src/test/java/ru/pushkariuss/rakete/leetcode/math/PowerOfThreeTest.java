@@ -33,6 +33,8 @@ class PowerOfThreeTest {
     @ValueSource(ints = {
             // not powers of 3 next to power of 3 (all are even)
             2, 4, 8, 10, 26, 28, 80, 82,
+            // not powers of three next to max power of three 3^19
+            1_162_261_466, 1_162_261_468,
             // not divisible by 3 even and odd
             100, 355,
             // powers of 3 multiplied by not 3
