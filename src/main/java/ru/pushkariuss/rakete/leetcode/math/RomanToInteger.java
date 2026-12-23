@@ -88,7 +88,7 @@ public class RomanToInteger {
     }
 
     private static void checkRepeatedLetters(String s, int prev, int i, Integer cur) {
-        if ((prev != 1 && prev != 10 && prev != 100) ||
+        if ((prev != 1 && prev != 10 && prev != 100 && prev != 1000) ||
                 (i - 3 >= 0 && ROMANS.get(s.charAt(i - 2)).intValue() == cur &&
                         ROMANS.get(s.charAt(i - 3)).intValue() == cur)) {
             throwInvalidInput(s);
