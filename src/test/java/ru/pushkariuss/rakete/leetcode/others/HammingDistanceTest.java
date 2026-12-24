@@ -20,7 +20,13 @@ class HammingDistanceTest {
             "1, 4, 2",
             "3, 1, 1",
             "0, 0, 0",
+            "42, 42, 0",
+            "-942, -942, 0",
+            "4, 1, 2",
+            "1, 4, 2",
+            Integer.MAX_VALUE + ", " + Integer.MAX_VALUE + ", 0",
             "0, 2, 1",
+            "-1, 0, 32",
             "-1, 0, 32",
             Integer.MAX_VALUE + ", " + Integer.MIN_VALUE + ", 32",
     })
