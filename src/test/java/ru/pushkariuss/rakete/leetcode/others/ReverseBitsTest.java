@@ -35,5 +35,7 @@ class ReverseBitsTest {
 
     private void test(int n, int expected) {
         assertEquals(expected, solution.reverseBits(n));
+        assertEquals(expected, solution.reversePrecalculated(n));
+        assertEquals(expected, solution.reverseBitByBit(n));
     }
 }

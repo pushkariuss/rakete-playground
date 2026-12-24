@@ -27,12 +27,36 @@ package ru.pushkariuss.rakete.leetcode.others;
  */
 public class ReverseBits {
 
+    private static final int[] BYTES_REVERSE = precalculateReverse();
+
     public int reverseBits(int n) {
+        return reverseBitByBit(n);
+    }
+
+    int reverseBitByBit(int n) {
         int reversed = 0;
         for (int i = 0; i < 32; i++) {
-            reversed <<= 1;
-            reversed += (n >>> i) & 1;
+            reversed = (reversed << 1) | (n >>> i) & 1;
         }
         return reversed;
+    }
+
+    int reversePrecalculated(int n) {
+        return (BYTES_REVERSE[n & 0xFF] << 24) |
+                (BYTES_REVERSE[(n >> 8) & 0xFF] << 16) |
+                (BYTES_REVERSE[(n >> 16) & 0xFF] << 8) |
+                BYTES_REVERSE[n >>> 24];
+    }
+
+    private static int[] precalculateReverse() {
+        final int[] precalculated = new int[256];
+        for (int i = 0; i < 256; i++) {
+            int reversed = 0;
+            for (int bit = 0; bit < 8; bit++) {
+                reversed = (reversed << 1) | (i >>> bit) & 1;
+            }
+            precalculated[i] = reversed;
+        }
+        return precalculated;
     }
 }
