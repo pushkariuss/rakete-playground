@@ -30,7 +30,8 @@ public class ReverseBits {
     private static final int[] BYTES_REVERSE = precalculateReverse();
 
     public int reverseBits(int n) {
-        return reverseBitByBit(n);
+//        return reverseBitByBit(n);
+        return reversePrecalculated(n);
     }
 
     int reverseBitByBit(int n) {
