@@ -51,11 +51,11 @@ class ClimbingStairsTest {
     }
 
     private void checkInvalidInputCases(int n, Function<Integer, Integer> method) {
-        assertThrows(
+        var ex = assertThrows(
                 IllegalArgumentException.class,
-                () -> method.apply(n),
-                "stairs count \"n\" should be between 1 and 45 (inclusive)"
+                () -> method.apply(n)
         );
+        assertEquals("stairs count \"n\" should be between 1 and 45 (inclusive)", ex.getMessage());
     }
 
 }

@@ -20,10 +20,18 @@ class RomanToIntegerTest {
 
     @ParameterizedTest(name = "roman = {0} -> expected {1}")
     @CsvSource({
+            "I, 1",
             "III, 3",
             "LVIII, 58",
             "MCMXCIV, 1994",
             "MMCCCXCIX, 2399",
+            "MMMCMXCIX, 3999",
+            "IV, 4",
+            "IX, 9",
+            "XL, 40",
+            "XC, 90",
+            "CD, 400",
+            "CM, 900",
     })
     @DisplayName("Standard cases")
     void standardCases(String roman, int expected) {
@@ -52,10 +60,10 @@ class RomanToIntegerTest {
     @NullAndEmptySource
     @DisplayName("Invalid cases")
     void invalidCases(String roman) {
-        assertThrows(
+        var ex = assertThrows(
                 IllegalArgumentException.class,
-                () -> solution.romanToInt(roman),
-                "invalid input: " + roman
+                () -> solution.romanToInt(roman)
         );
+        assertEquals("invalid input: " + roman, ex.getMessage());
     }
 }

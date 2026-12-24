@@ -48,10 +48,10 @@ class MaxSubarrayTest {
     }
 
     private void testInvalidInput(int[] nums) {
-        assertThrows(
+        var ex = assertThrows(
                 IllegalArgumentException.class,
-                () -> solution.maxSubArray(nums),
-                "invalid input"
+                () -> solution.maxSubArray(nums)
         );
+        assertEquals("invalid input", ex.getMessage());
     }
 }

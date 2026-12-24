@@ -118,12 +118,17 @@ class FirstBadVersionTest {
 
     @Test
     void wrongInputZero() {
-        assertThrows(IllegalArgumentException.class, () -> solution.firstBadVersion(0), "n must be 1 <= n <= 2^31 - 1");
+        testInvalid(0);
     }
 
     @Test
     void wrongInputMinInt() {
-        assertThrows(IllegalArgumentException.class, () -> solution.firstBadVersion(Integer.MIN_VALUE), "n must be 1 <= n <= 2^31 - 1");
+        testInvalid(Integer.MIN_VALUE);
+    }
+
+    private void testInvalid(int n) {
+        var ex = assertThrows(IllegalArgumentException.class, () -> solution.firstBadVersion(n));
+        assertEquals("n must be 1 <= n <= 2^31 - 1", ex.getMessage());
     }
 
     void testFirstBadVersion(int n, int firstBadVersion) {

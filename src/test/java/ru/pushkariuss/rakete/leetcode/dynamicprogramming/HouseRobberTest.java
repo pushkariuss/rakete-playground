@@ -56,10 +56,10 @@ class HouseRobberTest {
     }
 
     private void testInvalidInput(int[] nums) {
-        assertThrows(
+        var ex = assertThrows(
                 IllegalArgumentException.class,
-                () -> solution.rob(nums),
-                "invalid input"
+                () -> solution.rob(nums)
         );
+        assertEquals("invalid input", ex.getMessage());
     }
 }
