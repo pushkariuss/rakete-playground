@@ -50,6 +50,8 @@ import java.util.Map;
  */
 public class RomanToInteger {
 
+    private static final String REGEX = "^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$";
+
     private final static Map<Character, Integer> ROMANS = Map.of(
             'I', 1,
             'V', 5,
@@ -62,51 +64,23 @@ public class RomanToInteger {
 
     public int romanToInt(String s) {
         validateInput(s);
-
         int result = 0;
         int prev = 0;
         for (int i = 0; i < s.length(); i++) {
-            final Integer cur = ROMANS.get(s.charAt(i));
-            if (cur == null) throwInvalidInput(s);
-
+            final int cur = ROMANS.get(s.charAt(i));
             if (prev > 0 && prev < cur) {
-                if ((prev == 1 || prev == 10 || prev == 100) && (cur / prev == 5 || cur / prev == 10)) {
-                    result += cur - prev - prev;
-                } else {
-                    throwInvalidInput(s);
-                }
+                result += cur - prev - prev;
             } else {
-                if (prev == cur) {
-                    checkRepeatedLetters(s, prev, i, cur);
-                }
                 result += cur;
             }
-
             prev = cur;
         }
         return result;
     }
 
-    private static void checkRepeatedLetters(String s, int prev, int i, Integer cur) {
-        if ((prev != 1 && prev != 10 && prev != 100 && prev != 1000) ||
-                (i - 3 >= 0 && ROMANS.get(s.charAt(i - 2)).intValue() == cur &&
-                        ROMANS.get(s.charAt(i - 3)).intValue() == cur)) {
-            throwInvalidInput(s);
-        }
-    }
-
     private static void validateInput(String s) {
-        if (s == null || s.isEmpty()) {
-            throwInvalidInput(s);
+        if (s == null || s.isEmpty() || !s.matches(REGEX)) {
+            throw new IllegalArgumentException("invalid input: " + s);
         }
-        for (int i = 0; i < s.length(); i++) {
-            if (!ROMANS.containsKey(s.charAt(0))) {
-                throwInvalidInput(s);
-            }
-        }
-    }
-
-    private static void throwInvalidInput(String s) {
-        throw new IllegalArgumentException("invalid input: " + s);
     }
 }
