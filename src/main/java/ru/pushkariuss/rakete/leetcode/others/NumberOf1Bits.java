@@ -24,16 +24,19 @@ package ru.pushkariuss.rakete.leetcode.others;
  * Follow up: If this function is called many times, how would you optimize it?
  */
 public class NumberOf1Bits {
+
+    private static final int[] BYTE_BITS = initByteBits();
+
     public int hammingWeight(int n) {
 //        return hammingWeightShifts(n);
-        return hammingWeightShiftsByteOptimized(n);
+        return hammingWeightByteBits(n);
     }
 
     int hammingWeightShifts(int n) {
         return countShifts(n, 32);
     }
 
-    int hammingWeightShiftsByteOptimized(int n) {
+    int hammingWeightShiftsTrivialBytesCount(int n) {
         if (n == 0) return 0;
         if (n == Integer.MAX_VALUE) return 31;
         if (n == Integer.MIN_VALUE) return 1;
@@ -62,12 +65,36 @@ public class NumberOf1Bits {
         }
     }
 
+    int hammingWeightKernighan(int n) {
+        int count = 0;
+        while (n != 0) {
+            n &= (n - 1);
+            count++;
+        }
+        return count;
+    }
+
+    int hammingWeightByteBits(int n) {
+        return BYTE_BITS[n & 0xff] +
+                BYTE_BITS[(n >>> 8) & 0xff] +
+                BYTE_BITS[(n >>> 16) & 0xff] +
+                BYTE_BITS[(n >>> 24) & 0xff];
+    }
+
     private static int countShifts(int n, int bits) {
         int count = 0;
         for (int i = 0; i < bits; i++) {
             count += (n >> i) & 1;
         }
         return count;
+    }
+
+    private static int[] initByteBits() {
+        final int[] bits = new int[256];
+        for (int i = 1; i < 256; i++) {
+            bits[i] = bits[i >> 1] + (i & 1);
+        }
+        return bits;
     }
 
 }

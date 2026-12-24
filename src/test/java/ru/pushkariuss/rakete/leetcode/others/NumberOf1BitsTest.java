@@ -56,6 +56,8 @@ class NumberOf1BitsTest {
     private void test(int n, int expected) {
         assertEquals(expected, solution.hammingWeight(n));
         assertEquals(expected, solution.hammingWeightShifts(n));
-        assertEquals(expected, solution.hammingWeightShiftsByteOptimized(n));
+        assertEquals(expected, solution.hammingWeightShiftsTrivialBytesCount(n));
+        assertEquals(expected, solution.hammingWeightKernighan(n));
+        assertEquals(expected, solution.hammingWeightByteBits(n));
     }
 }
