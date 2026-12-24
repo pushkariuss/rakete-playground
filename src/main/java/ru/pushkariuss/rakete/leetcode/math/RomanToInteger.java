@@ -1,6 +1,7 @@
 package ru.pushkariuss.rakete.leetcode.math;
 
 import java.util.Map;
+import java.util.regex.Pattern;
 
 /**
  * Roman numerals are represented by seven different symbols: I, V, X, L, C, D and M.
@@ -50,7 +51,7 @@ import java.util.Map;
  */
 public class RomanToInteger {
 
-    private static final String REGEX = "^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$";
+    private static final Pattern REGEX = Pattern.compile("^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$");
 
     private final static Map<Character, Integer> ROMANS = Map.of(
             'I', 1,
@@ -79,7 +80,7 @@ public class RomanToInteger {
     }
 
     private static void validateInput(String s) {
-        if (s == null || s.isEmpty() || !s.matches(REGEX)) {
+        if (s == null || s.isEmpty() || !REGEX.matcher(s).matches()) {
             throw new IllegalArgumentException("invalid input: " + s);
         }
     }
