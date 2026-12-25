@@ -1,10 +1,10 @@
-package ru.pushkariuss.rakete.leetcode.dynamicprogramming;
+package ru.pushkariuss.rakete.leetcode;
 
 import org.junit.jupiter.params.converter.SimpleArgumentConverter;
 
 import java.util.Arrays;
 
-class IntArrayConverter extends SimpleArgumentConverter {
+public class IntArrayConverter extends SimpleArgumentConverter {
     @Override
     protected int[] convert(Object source, Class<?> targetType) {
         final String str = source != null ? source.toString().trim() : "";
