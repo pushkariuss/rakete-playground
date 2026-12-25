@@ -24,6 +24,9 @@ class RemoveDuplicatesFromSortedArrayTest {
             "'1', 1, '1'",
             "'1,1,2', 2, '1,2'",
             "'0,0,1,1,1,2,2,3,3,4', 5, '0,1,2,3,4'",
+            "'1,2,3,4,5', 5, '1,2,3,4,5'",
+            "'7,7,7,7', 1, '7'",
+            "'-100,-100,-1,0,0,100,100', 4, '-100,-1,0,100'",
     })
     @DisplayName("Standard cases")
     void standardCases(@ConvertWith(IntArrayConverter.class) int[] nums,
