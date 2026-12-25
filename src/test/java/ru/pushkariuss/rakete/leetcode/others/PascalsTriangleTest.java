@@ -22,14 +22,13 @@ class PascalsTriangleTest {
 
     @ParameterizedTest(name = "n = {0}")
     @MethodSource("numRows")
-    @ValueSource(ints = {50, 100, 200, 400, 800, 1600})
     @DisplayName("Standard cases")
     void standardCases(int n) {
         test(n);
     }
 
     @ParameterizedTest(name = "n = {0}")
-    @ValueSource(ints = {0, -1, -10, Integer.MIN_VALUE})
+    @ValueSource(ints = {100, 50, 31, 0, -1, -10, Integer.MIN_VALUE})
     @DisplayName("Incorrect input cases")
     void incorrectInputCases(int n) {
         testInvalid(n);
@@ -37,21 +36,14 @@ class PascalsTriangleTest {
 
     private void test(int n) {
         checkPascalsTriangle(n, solution.generate(n));
-        checkPascalsTriangle(n, solution.generateBasedOnPreviousRow(n));
     }
 
     private void testInvalid(int n) {
         IllegalArgumentException ex1 = assertThrows(IllegalArgumentException.class, () -> solution.generate(n));
-        IllegalArgumentException ex2 = assertThrows(IllegalArgumentException.class, () -> solution.generateBasedOnPreviousRow(n));
-        assertEquals(ex1.getMessage(), ex2.getMessage());
-        assertEquals("numRows must be greater than 0", ex1.getMessage());
+        assertEquals("numRows must be greater than 0 and less than or equals to 30", ex1.getMessage());
     }
 
     private void checkPascalsTriangle(int n, List<List<Integer>> pascalsTriangle) {
-        for (int i = 0; i < pascalsTriangle.size(); i++) {
-            String indent = new StringBuilder().repeat(' ', (pascalsTriangle.size() - i) / 2).toString();
-            System.out.println(indent + pascalsTriangle.get(i));
-        }
         assertEquals(n, pascalsTriangle.size(), "Incorrect Pascal's triangle's height");
         assertEquals(List.of(1), pascalsTriangle.getFirst());
         if (n > 1) {
@@ -61,8 +53,10 @@ class PascalsTriangleTest {
                 final List<Integer> row = pascalsTriangle.get(i);
                 assertEquals(i + 1, row.size());
                 assertEquals(1, row.getFirst());
-                for (int j = 1; j < i - 1; j++) {
-                    assertEquals(prev.get(j - 1) + prev.get(j), row.get(j));
+                for (int j = 1; j < i; j++) {
+                    Integer actual = row.get(j);
+                    assertTrue(actual != null && actual > 0);
+                    assertEquals(prev.get(j - 1) + prev.get(j), actual);
                 }
                 assertEquals(1, row.getLast());
                 prev = row;

@@ -2,6 +2,7 @@ package ru.pushkariuss.rakete.leetcode.others;
 
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -22,29 +23,30 @@ import java.util.List;
  */
 public class PascalsTriangle {
     public List<List<Integer>> generate(int numRows) {
-        return generateBasedOnPreviousRow(numRows);
-    }
+        if (numRows <= 0 || numRows > 30)
+            throw new IllegalArgumentException("numRows must be greater than 0 and less than or equals to 30");
 
-    List<List<Integer>> generateBasedOnPreviousRow(int numRows) {
-        if (numRows <= 0) throw new IllegalArgumentException("numRows must be greater than 0");
-
-        final List<List<Integer>> list = new ArrayList<>();
-        list.add(List.of(1));
-        if (numRows == 1) return list;
-        List<Integer> prev = List.of(1, 1);
-        list.add(prev);
-        if (numRows == 2) return list;
-
-        for (int i = 3; i <= numRows; i++) {
-            List<Integer> cur = new ArrayList<>(i);
-            cur.addFirst(1);
-            for (int j = 1; j < i - 1; j++) {
-                cur.add(prev.get(j - 1) + prev.get(j));
-            }
-            cur.addLast(1);
-            list.add(cur);
+        final List<List<Integer>> list = new ArrayList<>(numRows);
+        Integer[] prev = null;
+        for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
+            Integer[] cur = createRow(rowIdx, prev);
+            list.add(Arrays.asList(cur));
             prev = cur;
         }
         return list;
+    }
+
+    private static Integer[] createRow(int rowIdx, Integer[] prev) {
+        Integer[] row = new Integer[rowIdx + 1];
+        row[0] = 1;
+        row[rowIdx] = 1;
+        if (prev != null) {
+            for (int j = 1; j <= rowIdx / 2; j++) {
+                final int sum = prev[j - 1] + prev[j];
+                row[j] = sum;
+                row[rowIdx - j] = sum;
+            }
+        }
+        return row;
     }
 }
