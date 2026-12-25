@@ -17,7 +17,8 @@ class ValidParenthesesTest {
 
     @ParameterizedTest(name = "string = {0} -> expected true")
     @ValueSource(strings = {
-            "()", "()[]{}", "([])", "([{}])", "[({})]", "[{()}]", "   ( [    ]  { [( )  ]} ) "
+            "()", "()[]{}", "([])", "([{}])", "[({})]", "[{()}]", "   ( [    ]  { [( )  ]} ) ",
+            "(((((((((())))))))))"
     })
     @NullAndEmptySource
     @DisplayName("Standard cases")
@@ -27,7 +28,7 @@ class ValidParenthesesTest {
 
     @ParameterizedTest(name = "string = {0} -> expected false")
     @ValueSource(strings = {
-            "(]", "([)]", "]", "("
+            "(]", "([)]", "]", "(", "(()", "())", ")()", "(((((((((()))))))))]",
     })
     @DisplayName("Invalid cases")
     void invalidCases(String string) {
