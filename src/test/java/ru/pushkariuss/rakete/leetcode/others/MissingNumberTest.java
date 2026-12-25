@@ -37,12 +37,16 @@ class MissingNumberTest {
     private void test(int[] nums, int expected) {
         assertEquals(expected, solution.missingNumber(nums));
         assertEquals(expected, solution.missingNumberGauss(nums));
+        assertEquals(expected, solution.missingNumberSubtract(nums));
+        assertEquals(expected, solution.missingNumberXor(nums));
+
+        // changes input array so needs to be called at last
         assertEquals(expected, solution.missingNumberSorting(nums));
     }
 
     private static int[] createNums(int length, int missing) {
         List<Integer> nums = new ArrayList<>(length);
-        for (int i = 0; i < length; i++) {
+        for (int i = 0; i <= length; i++) {
             if (i != missing) {
                 nums.add(i);
             }

@@ -44,6 +44,22 @@ public class MissingNumber {
         return nums.length * (nums.length + 1) / 2 - sum;
     }
 
+    int missingNumberSubtract(int[] nums) {
+        int result = nums.length;
+        for (int i = 0; i < nums.length; i++) {
+            result += i - nums[i];
+        }
+        return result;
+    }
+
+    int missingNumberXor(int[] nums) {
+        int xor = nums.length;
+        for (int i = 0; i < nums.length; i++) {
+            xor ^= i ^ nums[i];
+        }
+        return xor;
+    }
+
     int missingNumberSorting(int[] nums) {
         Arrays.sort(nums);
         for (int i = 0; i < nums.length; i++) {
