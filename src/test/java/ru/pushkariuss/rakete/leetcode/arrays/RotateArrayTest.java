@@ -2,14 +2,22 @@ package ru.pushkariuss.rakete.leetcode.arrays;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.converter.ConvertWith;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.MethodSource;
 import ru.pushkariuss.rakete.leetcode.IntArrayConverter;
+
+import java.util.Arrays;
+import java.util.Random;
+import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class RotateArrayTest {
+    private static final int MAX_LENGTH = 100000;
+
     private RotateArray solution;
 
     @BeforeEach
@@ -19,8 +27,65 @@ class RotateArrayTest {
 
     @ParameterizedTest(name = "nums = {0}, k = {1} -> expected {2}")
     @CsvSource({
-            "'1,2,3,4,5,6,7', 3, '5,6,7,1,2,3,4'",
-            "'-1,-100,3,99', 2, '3,99,-1,-100'",
+            // single element
+            "'2', 0, '2'",
+            "'2', 1, '2'",
+            "'2', 2, '2'",
+            "'2', 3, '2'",
+            "'2', 1000, '2'",
+            // same elements
+            "'3,3,3', 0, '3,3,3'",
+            "'3,3,3', 1, '3,3,3'",
+            "'3,3,3', 2, '3,3,3'",
+            "'3,3,3', 3, '3,3,3'",
+            "'3,3,3', 100, '3,3,3'",
+            "'3,3,3', 87, '3,3,3'",
+            "'3,3,3', 5, '3,3,3'",
+            // min and max int
+            "'" + Integer.MAX_VALUE + "," + Integer.MIN_VALUE + ",0', 1, '0," + Integer.MAX_VALUE + "," + Integer.MIN_VALUE + "'",
+            // length is prime
+            "'8,53,-90,5,39', 0,   '8,53,-90,5,39'",
+            "'8,53,-90,5,39', 1,   '39,8,53,-90,5'",
+            "'8,53,-90,5,39', 2,   '5,39,8,53,-90'",
+            "'8,53,-90,5,39', 3,   '-90,5,39,8,53'",
+            "'8,53,-90,5,39', 4,   '53,-90,5,39,8'",
+            "'8,53,-90,5,39', 5,   '8,53,-90,5,39'",   // 0
+            "'8,53,-90,5,39', 556, '39,8,53,-90,5'",   // 1
+            "'8,53,-90,5,39', 52,  '5,39,8,53,-90'",   // 2
+            "'8,53,-90,5,39', 38,  '-90,5,39,8,53'",   // 3
+            "'8,53,-90,5,39', 184, '53,-90,5,39,8'",   // 4
+            // length is odd not prime
+            "'1,2,3,4,5,6,7,8,9', 0,   '1,2,3,4,5,6,7,8,9'",
+            "'1,2,3,4,5,6,7,8,9', 1,   '9,1,2,3,4,5,6,7,8'",
+            "'1,2,3,4,5,6,7,8,9', 2,   '8,9,1,2,3,4,5,6,7'",
+            "'1,2,3,4,5,6,7,8,9', 3,   '7,8,9,1,2,3,4,5,6'",
+            "'1,2,3,4,5,6,7,8,9', 4,   '6,7,8,9,1,2,3,4,5'",
+            "'1,2,3,4,5,6,7,8,9', 5,   '5,6,7,8,9,1,2,3,4'",
+            "'1,2,3,4,5,6,7,8,9', 6,   '4,5,6,7,8,9,1,2,3'",
+            "'1,2,3,4,5,6,7,8,9', 7,   '3,4,5,6,7,8,9,1,2'",
+            "'1,2,3,4,5,6,7,8,9', 8,   '2,3,4,5,6,7,8,9,1'",
+            "'1,2,3,4,5,6,7,8,9', 9,   '1,2,3,4,5,6,7,8,9'",  // 0
+            "'1,2,3,4,5,6,7,8,9', 10,  '9,1,2,3,4,5,6,7,8'",  // 1
+            "'1,2,3,4,5,6,7,8,9', 245, '8,9,1,2,3,4,5,6,7'",  // 2
+            "'1,2,3,4,5,6,7,8,9', 102, '7,8,9,1,2,3,4,5,6'",  // 3
+            "'1,2,3,4,5,6,7,8,9', 40,  '6,7,8,9,1,2,3,4,5'",  // 4
+            "'1,2,3,4,5,6,7,8,9', 95,  '5,6,7,8,9,1,2,3,4'",  // 5
+            "'1,2,3,4,5,6,7,8,9', 87,  '4,5,6,7,8,9,1,2,3'",  // 6
+            "'1,2,3,4,5,6,7,8,9', 16,  '3,4,5,6,7,8,9,1,2'",  // 7
+            "'1,2,3,4,5,6,7,8,9', 899, '2,3,4,5,6,7,8,9,1'",  // 8
+            // length is even
+            "'-95,-100,3,99,76,-34', 0,   '-95,-100,3,99,76,-34'",
+            "'-95,-100,3,99,76,-34', 1,   '-34,-95,-100,3,99,76'",
+            "'-95,-100,3,99,76,-34', 2,   '76,-34,-95,-100,3,99'",
+            "'-95,-100,3,99,76,-34', 3,   '99,76,-34,-95,-100,3'",
+            "'-95,-100,3,99,76,-34', 4,   '3,99,76,-34,-95,-100'",
+            "'-95,-100,3,99,76,-34', 5,   '-100,3,99,76,-34,-95'",
+            "'-95,-100,3,99,76,-34', 6,   '-95,-100,3,99,76,-34'",  // 0
+            "'-95,-100,3,99,76,-34', 37,  '-34,-95,-100,3,99,76'",  // 1
+            "'-95,-100,3,99,76,-34', 218, '76,-34,-95,-100,3,99'",  // 2
+            "'-95,-100,3,99,76,-34', 15,  '99,76,-34,-95,-100,3'",  // 3
+            "'-95,-100,3,99,76,-34', 94,  '3,99,76,-34,-95,-100'",  // 4
+            "'-95,-100,3,99,76,-34', 59,  '-100,3,99,76,-34,-95'",  // 5
 
     })
     @DisplayName("Standard cases")
@@ -29,5 +94,34 @@ class RotateArrayTest {
                        @ConvertWith(IntArrayConverter.class) int[] expectedNums) {
         solution.rotate(nums, k);
         assertArrayEquals(expectedNums, nums);
+    }
+
+    @ParameterizedTest(name = "n = {0}")
+    @MethodSource("kSource")
+    @DisplayName("Max length cases")
+    void maxLengthCases(int k) {
+        final Random random = new Random();
+        final int[] nums = new int[MAX_LENGTH];
+        Arrays.setAll(nums, i -> random.nextInt());
+        final int[] expected = new int[MAX_LENGTH];
+        System.arraycopy(nums, 0, expected, k, nums.length - k);
+        System.arraycopy(nums, nums.length - k, expected, 0, k);
+        solution.rotate(nums, k);
+        assertArrayEquals(expected, nums);
+    }
+
+    @Test
+    @DisplayName("Empty cases")
+    void emptyCases() {
+        int[] nums = new int[0];
+        solution.rotate(nums, 1);
+        assertArrayEquals(Arrays.copyOf(nums, 0), nums);
+        nums = null;
+        solution.rotate(nums, 1);
+        assertArrayEquals(null, nums);
+    }
+
+    private static IntStream kSource() {
+        return IntStream.rangeClosed(0, MAX_LENGTH);
     }
 }

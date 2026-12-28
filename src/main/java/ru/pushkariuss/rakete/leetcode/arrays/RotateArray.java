@@ -26,28 +26,42 @@ import java.util.Arrays;
  */
 public class RotateArray {
     public void rotate(int[] nums, int k) {
-//        for (int i = 0; i < nums.length; i++) {
-//            final int tmp = nums[i];
-//            if (i < k) {
-//                nums[i] = nums[nums.length - k + i];
-//                nums[nums.length - k + i] = tmp;
-//            } else {
-//
-//            }
-//        }
-        rotateWithTheSecondArray(nums, k);
+//        rotateWithTheSecondArray(nums, k);
+        rotateInPlace(nums, k);
     }
 
     void rotateWithTheSecondArray(int[] nums, int k) {
-        if (k == 0 || k == nums.length) {
-            return;
-        }
-        final int[] tmp = new int[k];
+        if (nums == null || nums.length == 0 || k == 0 || k == nums.length) return;
+
+        k = k % nums.length;
+        final int[] tmp = new int[nums.length];
         for (int i = 0; i < nums.length; i++) {
-            tmp [i] = nums[nums.length - k + i];
+            tmp[i] = nums[i];
         }
         for (int i = 0; i < k; i++) {
-            nums[i] = tmp[i];
+            nums[i] = tmp[tmp.length - k + i];
+        }
+        for (int i = k; i < nums.length; i++) {
+            nums[i] = tmp[i - k];
+        }
+    }
+
+    void rotateInPlace(int[] nums, int k) {
+        if (nums == null || nums.length == 0 || k == 0 || k == nums.length) return;
+
+        k = k % nums.length;
+        for (int i = 0, n = 0; i < nums.length && n < nums.length; i++) {
+            long j = 1;
+            int prev = nums[i];
+            do {
+                final int idx = (int) ((i + k * j) % nums.length);
+                int tmp = nums[idx];
+                nums[idx] = prev;
+                prev = tmp;
+                n++;
+                j++;
+                if (idx == i) break;
+            } while (n < nums.length);
         }
     }
 }
