@@ -51,16 +51,15 @@ public class RotateArray {
         if (k == 0) return;
 
         for (int i = 0, n = 0; i < nums.length && n < nums.length; i++) {
-            int prev = nums[i];
             int idx = i;
+            int prev = nums[i];
             do {
                 idx = (idx + k) % nums.length;
-                int tmp = nums[idx];
+                final int tmp = nums[idx];
                 nums[idx] = prev;
                 prev = tmp;
                 n++;
-                if (idx == i) break;
-            } while (n < nums.length);
+            } while (n < nums.length && idx != i);
         }
     }
 
