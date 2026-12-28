@@ -1,7 +1,5 @@
 package ru.pushkariuss.rakete.leetcode.arrays;
 
-import java.util.Arrays;
-
 /**
  * Given an integer array nums, rotate the array to the right by k steps, where k is non-negative.
  * <p>
@@ -27,13 +25,14 @@ import java.util.Arrays;
 public class RotateArray {
     public void rotate(int[] nums, int k) {
 //        rotateWithTheSecondArray(nums, k);
-        rotateInPlace(nums, k);
+        rotateInPlaceWithSwaps(nums, k);
     }
 
     void rotateWithTheSecondArray(int[] nums, int k) {
-        if (nums == null || nums.length == 0 || k == 0 || k == nums.length) return;
+        if (nums == null || nums.length == 0) return;
+        k %= nums.length;
+        if (k == 0) return;
 
-        k = k % nums.length;
         final int[] tmp = new int[nums.length];
         for (int i = 0; i < nums.length; i++) {
             tmp[i] = nums[i];
@@ -46,22 +45,40 @@ public class RotateArray {
         }
     }
 
-    void rotateInPlace(int[] nums, int k) {
-        if (nums == null || nums.length == 0 || k == 0 || k == nums.length) return;
+    void rotateInPlaceWithSwaps(int[] nums, int k) {
+        if (nums == null || nums.length == 0) return;
+        k %= nums.length;
+        if (k == 0) return;
 
-        k = k % nums.length;
         for (int i = 0, n = 0; i < nums.length && n < nums.length; i++) {
-            long j = 1;
             int prev = nums[i];
+            int idx = i;
             do {
-                final int idx = (int) ((i + k * j) % nums.length);
+                idx = (idx + k) % nums.length;
                 int tmp = nums[idx];
                 nums[idx] = prev;
                 prev = tmp;
                 n++;
-                j++;
                 if (idx == i) break;
             } while (n < nums.length);
+        }
+    }
+
+    void rotateInPlaceWithReversions(int[] nums, int k) {
+        if (nums == null || nums.length == 0) return;
+        k %= nums.length;
+        if (k == 0) return;
+
+        reverse(nums, 0, nums.length - 1);
+        reverse(nums, 0, k - 1);
+        reverse(nums, k, nums.length - 1);
+    }
+
+    private void reverse(int[]nums, int left, int right) {
+        while (left < right) {
+            int tmp = nums[left];
+            nums[left++] = nums[right];
+            nums[right--] = tmp;
         }
     }
 }

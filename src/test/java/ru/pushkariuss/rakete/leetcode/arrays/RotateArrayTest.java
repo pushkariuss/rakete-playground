@@ -1,6 +1,7 @@
 package ru.pushkariuss.rakete.leetcode.arrays;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -11,9 +12,10 @@ import ru.pushkariuss.rakete.leetcode.IntArrayConverter;
 
 import java.util.Arrays;
 import java.util.Random;
+import java.util.function.BiConsumer;
 import java.util.stream.IntStream;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 class RotateArrayTest {
     private static final int MAX_LENGTH = 100000;
@@ -92,36 +94,71 @@ class RotateArrayTest {
     void standardCases(@ConvertWith(IntArrayConverter.class) int[] nums,
                        int k,
                        @ConvertWith(IntArrayConverter.class) int[] expectedNums) {
-        solution.rotate(nums, k);
-        assertArrayEquals(expectedNums, nums);
+        test(nums, k, expectedNums);
     }
 
     @ParameterizedTest(name = "n = {0}")
-    @MethodSource("kSource")
+    @MethodSource("maxLengthCasesLight")
+    @DisplayName("Max length cases (light)")
+    void maxLengthCasesLight(int k) {
+        testMaxLengthCases(k);
+    }
+
+    @Disabled("long run test case")
+    @ParameterizedTest(name = "n = {0}")
+    @MethodSource("maxLengthCases")
     @DisplayName("Max length cases")
     void maxLengthCases(int k) {
+        testMaxLengthCases(k);
+    }
+
+    @Test
+    @DisplayName("Empty cases")
+    void emptyCases() {
+        test(new int[0], 1, new int[0]);
+        test(null, 1, null);
+    }
+
+    private void testMaxLengthCases(int k) {
         final Random random = new Random();
         final int[] nums = new int[MAX_LENGTH];
         Arrays.setAll(nums, i -> random.nextInt());
         final int[] expected = new int[MAX_LENGTH];
         System.arraycopy(nums, 0, expected, k, nums.length - k);
         System.arraycopy(nums, nums.length - k, expected, 0, k);
-        solution.rotate(nums, k);
-        assertArrayEquals(expected, nums);
+
+        test(nums, k, expected);
     }
 
-    @Test
-    @DisplayName("Empty cases")
-    void emptyCases() {
-        int[] nums = new int[0];
-        solution.rotate(nums, 1);
-        assertArrayEquals(Arrays.copyOf(nums, 0), nums);
-        nums = null;
-        solution.rotate(nums, 1);
-        assertArrayEquals(null, nums);
+    private void test(int[] nums, int k, int[] expectedNums) {
+        test(nums, k, expectedNums, solution::rotate);
+        test(nums, k, expectedNums, solution::rotateInPlaceWithSwaps);
+        test(nums, k, expectedNums, solution::rotateInPlaceWithReversions);
+        test(nums, k, expectedNums, solution::rotateWithTheSecondArray);
     }
 
-    private static IntStream kSource() {
+    private void test(int[] nums, int k, int[] expectedNums, BiConsumer<int[], Integer> solution) {
+        final int[] copied = nums == null ? null : Arrays.copyOf(nums, nums.length);
+        assertArrayEquals(nums, copied);
+        solution.accept(copied, k);
+        assertArrayEquals(expectedNums, copied);
+    }
+
+    private static IntStream maxLengthCases() {
         return IntStream.rangeClosed(0, MAX_LENGTH);
+    }
+
+    private static IntStream maxLengthCasesLight() {
+        return IntStream.of(
+                0, // zero shift
+                1,      // minimal shift
+                2,      // small prime divider: 50 000 cycles 2 elements each
+                3,      // coprime with 100 000: one cycle with 3-places hops
+                5,      // second prime divider: 20 000 cycles 5 elements each
+                7919,   // big prime (coprime with 100 000)
+                50_000, // exactly half: 50 000
+                99_999, // n - 1 shift
+                100_000 // full shift (equal to 0)
+        );
     }
 }
