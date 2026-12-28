@@ -10,7 +10,6 @@ import org.junit.jupiter.params.provider.NullAndEmptySource;
 import ru.pushkariuss.rakete.leetcode.IntArrayConverter;
 
 import java.util.Arrays;
-import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
@@ -33,7 +32,6 @@ class ContainsDuplicateTest {
             "'1', false",
             "'1,2,3,1', true",
             "'1,2,3,4', false",
-            "'1,2,3,4', false",
             "'1,1,1,3,3,4,3,2,4,2', true",
             "'1,1,1,1,1,1,1,1', true",
             "'-9,5,42,2178,-8,-2184,-9,332', true",
@@ -43,7 +41,7 @@ class ContainsDuplicateTest {
         test(nums, expected);
     }
 
-    @ParameterizedTest(name = "nums = {0} -> expected {1}")
+    @ParameterizedTest(name = "Edge case #{index} -> expected {1}")
     @MethodSource("edgeCases")
     @DisplayName("Edge cases")
     void edgeCases(int[] nums, boolean expected) {

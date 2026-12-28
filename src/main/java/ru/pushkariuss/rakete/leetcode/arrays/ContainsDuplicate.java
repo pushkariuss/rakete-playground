@@ -29,7 +29,7 @@ public class ContainsDuplicate {
     public boolean containsDuplicate(int[] nums) {
 //        return containsDuplicateLogarithmicWithSorting(nums);
 //        return containsDuplicateLinearWithAdditionalMemory(nums);
-        return containsDuplicateQuadratic(nums);
+        return containsDuplicateLinearWithAdditionalMemory(nums);
     }
 
     boolean containsDuplicateLogarithmicWithSorting(int[] nums) {
@@ -45,10 +45,9 @@ public class ContainsDuplicate {
 
     boolean containsDuplicateLinearWithAdditionalMemory(int[] nums) {
         if (nums == null) return false;
-        final Set<Integer> set = new HashSet<>();
+        final Set<Integer> set = HashSet.newHashSet(nums.length);
         for (int num : nums) {
-            if (set.contains(num)) return true;
-            set.add(num);
+            if (!set.add(num)) return true;
         }
         return false;
     }
