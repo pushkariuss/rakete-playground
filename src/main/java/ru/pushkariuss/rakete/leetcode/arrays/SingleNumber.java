@@ -1,7 +1,7 @@
 package ru.pushkariuss.rakete.leetcode.arrays;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Given a non-empty array of integers nums, every element appears twice except for one. Find that single one.
@@ -27,19 +27,18 @@ import java.util.Map;
  */
 public class SingleNumber {
     public int singleNumber(int[] nums) {
-        return singleNumberWithAdditionalMemory(nums);
+        return singleNumberXor(nums);
     }
 
     int singleNumberWithAdditionalMemory(int[] nums) {
         if (nums == null || nums.length == 0) throw new IllegalArgumentException("invalid input");
-        final Map<Integer, Integer> map = new HashMap<>();
+        final Set<Integer> set = HashSet.newHashSet(nums.length);
         for (int num : nums) {
-            map.put(num, map.getOrDefault(num, 0) + 1);
+            if (!set.add(num)) {
+                set.remove(num);
+            }
         }
-
-        return map.entrySet().stream()
-                .filter(e -> e.getValue() < 2)
-                .mapToInt(Map.Entry::getKey).sum();
+        return set.iterator().next();
     }
 
     int singleNumberXor(int[] nums) {

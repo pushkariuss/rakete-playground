@@ -35,6 +35,7 @@ class SingleNumberTest {
             "'1', 1",
             "'2,2,1', 1",
             "'4,1,2,1,2', 4",
+            "'6,0,2,5,2', 0",
     })
     @DisplayName("Standard cases")
     void standardCases(@ConvertWith(IntArrayConverter.class) int[] nums, int expected) {
