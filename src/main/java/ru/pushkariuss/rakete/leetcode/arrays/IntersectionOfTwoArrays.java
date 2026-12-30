@@ -1,8 +1,8 @@
 package ru.pushkariuss.rakete.leetcode.arrays;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Given two integer arrays nums1 and nums2, return an array of their intersection.
@@ -31,6 +31,37 @@ import java.util.List;
 public class IntersectionOfTwoArrays {
 
     public int[] intersect(int[] nums1, int[] nums2) {
+        return intersectWithMap(nums1, nums2);
+    }
+
+    int[] intersectWithMap(int[] nums1, int[] nums2) {
+        if (nums1 == null || nums2 == null || nums1.length == 0 || nums2.length == 0) return new int[0];
+        if (nums1.length < nums2.length) {
+            return doIntersectWithMap(nums1, nums2);
+        } else {
+            return doIntersectWithMap(nums1, nums2);
+        }
+    }
+
+    private int[] doIntersectWithMap(int[] nums1, int[] nums2) {
+        final int minLength = Math.min(nums1.length, nums2.length);
+        final int[] result = new int[minLength];
+        final Map<Integer, Integer> map = new HashMap<>(minLength);
+        for (int num : nums1) {
+            map.compute(num, (k, v) -> v == null ? 1 : v + 1);
+        }
+        int pos = 0;
+        for (int num : nums2) {
+            Integer count;
+            if ((count = map.get(num)) != null && count > 0) {
+                result[pos++] = num;
+                map.put(num, count - 1);
+            }
+        }
+        return Arrays.copyOf(result, pos);
+    }
+
+    int[] intersectWithSort(int[] nums1, int[] nums2) {
         if (nums1 == null || nums2 == null || nums1.length == 0 || nums2.length == 0) return new int[0];
         Arrays.sort(nums1);
         Arrays.sort(nums2);
@@ -46,17 +77,18 @@ public class IntersectionOfTwoArrays {
     }
 
     private static int[] findIntersection(int[] nums1, int[] nums2) {
-        final List<Integer> list = new ArrayList<>(Math.min(nums1.length, nums2.length));
-        int i = 0, j = 0;
+        final int[] result = new int[Math.min(nums1.length, nums2.length)];
+        int i = 0, j = 0, pos = 0;
         while (i < nums1.length && j < nums2.length) {
-            while (i < nums1.length && nums1[i] < nums2[j]) i++;
-            while (i < nums1.length && j < nums2.length && nums2[j] < nums1[i]) j++;
-            while (i < nums1.length && j < nums2.length && nums1[i] == nums2[j]) {
-                list.add(nums1[i]);
+            if (nums1[i] < nums2[j]) {
                 i++;
+            } else if (nums1[i] > nums2[j]) {
+                j++;
+            } else {
+                result[pos++] = nums1[i++];
                 j++;
             }
         }
-        return list.stream().mapToInt(Integer::intValue).toArray();
+        return Arrays.copyOf(result, pos);
     }
 }

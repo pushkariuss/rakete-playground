@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -33,6 +34,8 @@ class IntersectionOfTwoArraysTest {
             "'99', '99', '99'",
             "'1,2,2,1', '2,2', '2,2'",
             "'4,9,5', '9,4,9,8,4', '4,9'",
+            "'1,2,3', '4,5,6', ''",
+            "'10,20', '1,5', ''"
     })
     @DisplayName("Standard cases")
     void standardCases(@ConvertWith(IntArrayConverter.class) int[] nums1,
@@ -64,36 +67,38 @@ class IntersectionOfTwoArraysTest {
     }
 
     private void test(int[] nums1, int[] nums2, int[] expected) {
+        test(nums1, nums2, expected, solution::intersect);
+        test(nums1, nums2, expected, solution::intersectWithSort);
+        test(nums1, nums2, expected, solution::intersectWithMap);
+    }
+
+    private void test(int[] nums1, int[] nums2, int[] expected, BiFunction<int[], int[], int[]> solution) {
         final int[] copied1 = nums1 == null ? null : Arrays.copyOf(nums1, nums1.length);
         final int[] copied2 = nums2 == null ? null : Arrays.copyOf(nums2, nums2.length);
         assertArrayEquals(nums1, copied1);
         assertArrayEquals(nums2, copied2);
 
-        assertArrayEquals(expected, solution.intersect(copied1, copied2));
+        final int[] actual = solution.apply(copied1, copied2);
+        Arrays.sort(expected);
+        Arrays.sort(actual);
+        assertArrayEquals(expected, actual);
     }
 
 
     private static Stream<Object[]> edgeCases() {
-        final int[] nums1 = bigArray();
-        final int[] nums2 = bigArray();
-        final int[] expected = createList().stream().mapToInt(Integer::intValue).toArray();
         return Stream.of(
-                new Object[]{nums1, nums2, expected},
+                new Object[]{bigArray(), bigArray(), bigArray()},
                 new Object[]{new int[]{0, 999, 1000}, new int[]{1000, 999, 998, 0}, new int[]{0, 999, 1000}}
         );
     }
 
     private static int[] bigArray() {
-        final List<Integer> list = createList();
-        Collections.shuffle(list);
-        return list.stream().mapToInt(Integer::intValue).toArray();
-    }
-
-    private static List<Integer> createList() {
         final List<Integer> list = new ArrayList<>();
         for (int i = 0; i < MAX_LENGTH; i++) {
             list.add(i);
         }
-        return list;
+        Collections.shuffle(list);
+        return list.stream().mapToInt(Integer::intValue).toArray();
     }
+
 }
