@@ -44,16 +44,14 @@ public class PlusOne {
         if (digits == null || digits.length == 0) return new int[]{1};
 
         for (int i = digits.length - 1; i >= 0; i--) {
-            digits[i] = (digits[i] + 1) % 10;
-            if (digits[i] != 0) {
-                break;
+            if (digits[i] < 9) {
+                digits[i]++;
+                return digits;
             }
+            digits[i] = 0;
         }
-        if (digits[0] == 0) {
-            final int[] newDigits = new int[digits.length + 1];
-            newDigits[0] = 1;
-            return newDigits;
-        }
-        return digits;
+        final int[] newDigits = new int[digits.length + 1];
+        newDigits[0] = 1;
+        return newDigits;
     }
 }

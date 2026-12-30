@@ -49,7 +49,8 @@ class PlusOneTest {
     @Test
     @DisplayName("Empty array")
     void emptyArray() {
-        test(new int[0], new int[]{1});
+        assertArrayEquals(new int[]{1}, solution.plusOne(new int[0]));
+        assertArrayEquals(new int[]{1}, solution.plusOne(null));
     }
 
     private void test(int[] digits, int[] expected) {
