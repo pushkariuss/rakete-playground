@@ -39,7 +39,7 @@ public class IntersectionOfTwoArrays {
         if (nums1.length < nums2.length) {
             return doIntersectWithMap(nums1, nums2);
         } else {
-            return doIntersectWithMap(nums1, nums2);
+            return doIntersectWithMap(nums2, nums1);
         }
     }
 
